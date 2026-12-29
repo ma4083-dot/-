@@ -1847,7 +1847,7 @@ html[data-theme="light"] .ce-head h3 span { color: #dc2626; }
 </style>
 <style id="ui-v5">
 /* ═══════════════════════════════════════════════════════════
-   UI v5 — الشريط السفلي المثبت: دفع كلي قابل للفتح + إجمالي قابل للتعديل + خارجي مثبت
+   UI v5 — الشريط السفلي المثبت: إجمالي الفاتورة + إجمالي الخارجي (قابلين للتعديل بالتساوي) + زر دفع كلي/جزئي
    ═══════════════════════════════════════════════════════════ */
 .inc-sticky-bar {
   gap: 8px !important;
@@ -1856,19 +1856,75 @@ html[data-theme="light"] .ce-head h3 span { color: #dc2626; }
 #incPayHost.v5-collapsed {
   display: none !important;
 }
-.v5-sticky-meta {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+/* إخفاء الأزرار الثلاثة القديمة داخل incPayHost والاكتفاء بالزر الواحد المثبت + حقول الدفع الجزئي */
+#incPayHost #payFullBtn,
+#incPayHost #payPartialBtn,
+#incPayHost #payNoneBtn {
+  display: none !important;
 }
+#incPayHost > div > div:first-of-type { display: none !important; }
+#incPayHost #incDueFields {
+  margin-top: 2px !important;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.v5-sticky-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.v5-sticky-field {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 11px;
+  border: 1.5px solid var(--v3-border-strong);
+  background: var(--v3-input-bg);
+  min-width: 0;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.v5-sticky-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,180,216,0.14);
+}
+.v5-sticky-field.ext-field {
+  border-color: var(--border);
+  opacity: 0.72;
+}
+.v5-sticky-field.ext-field.has-ext {
+  opacity: 1;
+  border-color: rgba(239,35,60,0.45);
+  background: var(--v3-danger-soft);
+}
+.v5-sticky-field.ext-field.has-ext:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239,35,60,0.16);
+}
+.v5-sticky-field label {
+  font-size: 11.5px; font-weight: 800; color: var(--text2);
+  white-space: nowrap; margin: 0; flex: 0 0 auto;
+}
+.v5-sticky-field.ext-field.has-ext label { color: #ff6b7a; }
+html[data-theme="light"] .v5-sticky-field.ext-field.has-ext label { color: #dc2626; }
+.v5-sticky-field input {
+  width: 100%; min-width: 0; padding: 3px 4px !important;
+  border: none !important; background: transparent !important;
+  color: var(--text); font-family: 'Cairo', sans-serif;
+  font-size: 15px !important; font-weight: 900; text-align: center;
+  font-variant-numeric: tabular-nums; outline: none; box-shadow: none !important;
+}
+.v5-sticky-field input:disabled { cursor: not-allowed; color: var(--text3); }
+
 .v5-pay-toggle {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 7px 12px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 11px 12px; border-radius: 11px;
   border: 1.5px solid var(--success);
   background: var(--v3-success-soft);
   color: var(--success);
-  font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 800;
-  cursor: pointer; white-space: nowrap;
+  font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; flex: 0 0 auto;
   transition: all .18s var(--ease);
 }
+.v5-pay-toggle:active { transform: scale(.97); }
 .v5-pay-toggle.mode-partial {
   border-color: var(--accent2);
   background: var(--v3-warn-soft);
@@ -1879,47 +1935,24 @@ html[data-theme="light"] .ce-head h3 span { color: #dc2626; }
   background: var(--v3-danger-soft);
   color: var(--danger);
 }
-.v5-pay-toggle .v5-chev { font-size: 10px; transition: transform .18s var(--ease); }
-.v5-pay-toggle.open .v5-chev { transform: rotate(180deg); }
+.v5-none-link {
+  font-size: 11px; font-weight: 700; color: var(--text3);
+  background: none; border: 1px dashed var(--border);
+  border-radius: 8px; padding: 5px 9px; cursor: pointer;
+  font-family: 'Cairo', sans-serif; white-space: nowrap;
+}
+.v5-none-link:hover { color: var(--danger); border-color: var(--danger); }
 
-.v5-sticky-final {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 8px 4px 6px; border-radius: 10px;
-  border: 1px solid var(--v3-border-strong);
-  background: var(--v3-input-bg);
-  flex: 1 1 130px; min-width: 120px; max-width: 190px;
-}
-.v5-sticky-final label {
-  font-size: 11px; font-weight: 800; color: var(--text2);
-  white-space: nowrap; margin: 0;
-}
-.v5-sticky-final input {
-  width: 100%; min-width: 0; padding: 4px 6px !important;
-  border: none !important; background: transparent !important;
-  color: var(--text); font-family: 'Cairo', sans-serif;
-  font-size: 14px !important; font-weight: 900; text-align: center;
-  font-variant-numeric: tabular-nums; outline: none; box-shadow: none !important;
-}
-.v5-sticky-ext {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 10px; border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--v3-surface-soft);
-  color: var(--text3);
-  font-size: 12px; font-weight: 800; white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.v5-sticky-ext.has-ext {
-  border-color: rgba(239,35,60,0.4);
-  background: var(--v3-danger-soft);
-  color: #ff6b7a;
-}
-html[data-theme="light"] .v5-sticky-ext.has-ext { color: #dc2626; }
+.inc-sticky-row { display: flex; gap: 8px; align-items: stretch; }
+.inc-sticky-row .btn-primary { flex: 1; padding: 11px 12px !important; font-size: 14px !important; }
+.inc-sticky-row #incTotal { display: none !important; }
+
 @media (max-width: 600px) {
   .v5-sticky-meta { gap: 6px; }
-  .v5-pay-toggle { padding: 6px 10px; font-size: 12px; }
-  .v5-sticky-final { flex: 1 1 115px; max-width: none; }
-  .v5-sticky-ext { padding: 6px 9px; font-size: 11.5px; }
+  .v5-sticky-field { padding: 4px 8px; }
+  .v5-sticky-field label { font-size: 11px; }
+  .v5-sticky-field input { font-size: 14.5px !important; }
+  .v5-pay-toggle { padding: 10px 10px; font-size: 12px; }
 }
 </style>
 </head>
@@ -4235,7 +4268,7 @@ initFirebase(FB_CONFIG);
 
 // ⚠️ رقم إصدار التطبيق — لازم يتزوّد (آخر رقم) مع كل تعديل في الكود
 // عشان لما ينُشر على GitHub تعرف وقت الفتح إنه اتحدّث فعلاً
-const APP_VERSION = '1.3.3';
+const APP_VERSION = '1.3.4';
 
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const MONTH_ICONS = ['❄️','💐','🌱','🌸','☀️','🌊','🌞','🌻','🍂','🎃','🍁','🎄'];
@@ -19419,96 +19452,201 @@ function toggleLineType(i) {
 <script id="ui-v5-js">
 /* ═══════════════════════════════════════════════════════════
    UI v5 JS — الشريط السفلي المثبت في شاشة تسجيل الدخل
-   1) زر واحد لحالة السداد (افتراضي: دفع كلي) يفتح الاختيارات عند الضغط
-   2) حقل إجمالي الفاتورة قابل للتعديل مباشرة من الشريط المثبت
-   3) إجمالي تكلفة الخارجي مثبت وظاهر دايماً
+   1) إجمالي الفاتورة قابل للتعديل ← يوزّع الخصم أو الزيادة على كل التحاليل بالتساوي
+   2) إجمالي الخارجي قابل للتعديل ← يوزّع الخصم أو الزيادة على كل التحاليل الخارجية بالتساوي
+   3) زر واحد مثبت (افتراضي: دفع كلي) ← بضغطة واحدة يتحول إلى دفع جزئي ويفتح خانة المدفوع
    ═══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   const PAY_META = {
-    full:    { label: '✅ دفع كلي',       cls: 'mode-full' },
-    partial: { label: '⚠️ دفع جزئي',      cls: 'mode-partial' },
-    none:    { label: '❌ لم يتم الدفع',  cls: 'mode-none' }
+    full:    { label: '✅ دفع كلي',      cls: 'mode-full' },
+    partial: { label: '⚠️ دفع جزئي',     cls: 'mode-partial' },
+    none:    { label: '❌ لم يتم الدفع', cls: 'mode-none' }
   };
 
-  let _v5Open = false;
+  const round2 = n => Math.round((n || 0) * 100) / 100;
+
+  // توزيع فرق (خصم أو زيادة) بالتساوي على مجموعة أسطر بدون ما يضيع قرش
+  function distributeEqual(arr, key, targetTotal) {
+    if (!arr.length) return;
+    const t = Math.max(0, round2(targetTotal));
+    const current = round2(arr.reduce((s, l) => s + (parseFloat(l[key]) || 0), 0));
+    const diff = round2(t - current);
+    const per = round2(diff / arr.length);
+
+    arr.forEach(l => {
+      l[key] = Math.max(0, round2((parseFloat(l[key]) || 0) + per));
+    });
+    // تصحيح فرق التقريب على آخر سطر
+    const rem = round2(t - arr.reduce((s, l) => s + (parseFloat(l[key]) || 0), 0));
+    if (rem !== 0) {
+      const last = arr[arr.length - 1];
+      last[key] = Math.max(0, round2((parseFloat(last[key]) || 0) + rem));
+    }
+  }
+
+  let _skipRecalc = false;
+
+  function applyEqualInvoiceTotal(rawVal) {
+    const lines = (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) ? incTestLines : [];
+    if (!lines.length) return;
+    const v = parseFloat(rawVal);
+    if (isNaN(v)) return;
+    const target = Math.max(0, v);
+
+    // نعدّل after بالتساوي على كل التحاليل (خصم أو زيادة)
+    distributeEqual(lines, 'after', target);
+    lines.forEach(l => {
+      l.disc = l.price > 0 ? parseFloat(((l.price - l.after) / l.price * 100).toFixed(4)) : 0;
+      l.netInc = l.isExt ? round2(l.after - (parseFloat(l.extCost) || 0)) : l.after;
+    });
+
+    // تحديث البطاقات بدون إعادة تشغيل qaRecalc (اللي بتحجم الخصم بين 0% و 100% فقط)
+    _skipRecalc = true;
+    try {
+      if (typeof renderIncLines === 'function') renderIncLines();
+    } finally {
+      _skipRecalc = false;
+    }
+
+    // تحديث حقل invFinal والملخص
+    const invF = document.getElementById('invFinal');
+    if (invF && document.activeElement !== invF) invF.value = round2(target);
+    const sum = round2(lines.reduce((s, l) => s + (parseFloat(l.price) || 0), 0));
+    const sv = document.getElementById('invSave');
+    if (sv) {
+      const delta = round2(sum - target);
+      if (delta > 0) sv.textContent = `وفّر ${fmtNum(delta)} ج`;
+      else if (delta < 0) sv.textContent = `زيادة ${fmtNum(Math.abs(delta))} ج`;
+      else sv.textContent = '';
+    }
+    if (typeof updateIncDueDisplay === 'function' && typeof incPayMode !== 'undefined' && incPayMode === 'partial') {
+      updateIncDueDisplay();
+    }
+    syncTotals();
+  }
+
+  function applyEqualExternalTotal(rawVal) {
+    const lines = (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) ? incTestLines : [];
+    const extLines = lines.filter(l => l.isExt);
+    if (!extLines.length) return;
+    const v = parseFloat(rawVal);
+    if (isNaN(v)) return;
+    const target = Math.max(0, v);
+
+    // نعدّل extCost بالتساوي على كل التحاليل الخارجية فقط (خصم أو زيادة)
+    distributeEqual(extLines, 'extCost', target);
+    extLines.forEach(l => {
+      l.netInc = round2((l.after !== undefined ? l.after : l.price) - (parseFloat(l.extCost) || 0));
+    });
+
+    _skipRecalc = true;
+    try {
+      if (typeof renderIncLines === 'function') renderIncLines();
+    } finally {
+      _skipRecalc = false;
+    }
+    syncTotals();
+  }
 
   function ensureStickyMeta() {
     const bar = document.querySelector('.inc-sticky-bar');
     const host = document.getElementById('incPayHost');
-    if (!bar || !host) return false;
+    const row = bar?.querySelector('.inc-sticky-row');
+    if (!bar || !host || !row) return false;
 
     if (!document.getElementById('v5StickyMeta')) {
       const meta = document.createElement('div');
       meta.id = 'v5StickyMeta';
       meta.className = 'v5-sticky-meta';
       meta.innerHTML = `
-        <button type="button" id="v5PayToggle" class="v5-pay-toggle mode-full" title="اضغط لتغيير حالة السداد">
-          <span id="v5PayToggleTxt">✅ دفع كلي</span>
-          <span class="v5-chev">▾</span>
-        </button>
-        <div class="v5-sticky-final" title="عدّل إجمالي الفاتورة مباشرة">
-          <label for="v5StickyFinal">إجمالي:</label>
+        <div class="v5-sticky-field" title="عدّل إجمالي الفاتورة — الخصم أو الزيادة بتتوزع بالتساوي على كل التحاليل">
+          <label for="v5StickyFinal">💰 الفاتورة:</label>
           <input type="number" id="v5StickyFinal" inputmode="decimal" min="0" step="any" placeholder="0">
         </div>
-        <div class="v5-sticky-ext" id="v5StickyExt" title="إجمالي تكلفة التحاليل الخارجية">🔬 خارجي: 0 ج</div>
+        <div class="v5-sticky-field ext-field" id="v5StickyExtWrap" title="عدّل إجمالي الخارجي — الخصم أو الزيادة بتتوزع بالتساوي على كل التحاليل الخارجية">
+          <label for="v5StickyExtInput">🔬 خارجي:</label>
+          <input type="number" id="v5StickyExtInput" inputmode="decimal" min="0" step="any" placeholder="0" disabled>
+        </div>
       `;
       bar.insertBefore(meta, host);
 
-      document.getElementById('v5PayToggle').addEventListener('click', () => {
-        _v5Open = !_v5Open;
-        syncPayOpen();
-      });
-
       const sf = document.getElementById('v5StickyFinal');
       sf.addEventListener('focus', () => { try { sf.select(); } catch (e) {} });
-      sf.addEventListener('input', () => {
-        if (typeof onInvFinal === 'function') onInvFinal(sf.value);
+      sf.addEventListener('input', () => applyEqualInvoiceTotal(sf.value));
+
+      const se = document.getElementById('v5StickyExtInput');
+      se.addEventListener('focus', () => { try { se.select(); } catch (e) {} });
+      se.addEventListener('input', () => applyEqualExternalTotal(se.value));
+    }
+
+    if (!document.getElementById('v5PayToggle')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v5PayToggle';
+      btn.className = 'v5-pay-toggle mode-full';
+      btn.title = 'اضغط للتبديل بين دفع كلي ودفع جزئي';
+      btn.innerHTML = '<span id="v5PayToggleTxt">✅ دفع كلي</span>';
+      row.insertBefore(btn, row.firstChild);
+
+      btn.addEventListener('click', () => {
+        const cur = (typeof incPayMode !== 'undefined') ? incPayMode : 'full';
+        const next = cur === 'full' ? 'partial' : 'full';
+        if (typeof setIncPayMode === 'function') setIncPayMode(next);
       });
     }
 
-    syncPayOpen();
-    syncPayLabel();
+    // زر صغير اختياري لـ "لم يتم الدفع" داخل حقول الدفع الجزئي عند فتحها فقط
+    const dueFields = document.getElementById('incDueFields');
+    if (dueFields && !document.getElementById('v5NoneQuickBtn')) {
+      const nb = document.createElement('button');
+      nb.type = 'button';
+      nb.id = 'v5NoneQuickBtn';
+      nb.className = 'v5-none-link';
+      nb.textContent = '❌ لم يتم الدفع';
+      nb.onclick = () => { if (typeof setIncPayMode === 'function') setIncPayMode('none'); };
+      dueFields.appendChild(nb);
+    }
+
+    syncPayUI();
     syncTotals();
     return true;
   }
 
-  function syncPayOpen() {
+  function syncPayUI() {
     const host = document.getElementById('incPayHost');
     const btn = document.getElementById('v5PayToggle');
-    if (!host || !btn) return;
-    host.classList.toggle('v5-collapsed', !_v5Open);
-    btn.classList.toggle('open', _v5Open);
-  }
-
-  function syncPayLabel() {
-    const btn = document.getElementById('v5PayToggle');
     const txt = document.getElementById('v5PayToggleTxt');
-    if (!btn || !txt) return;
+    if (!host || !btn || !txt) return;
     const mode = (typeof incPayMode !== 'undefined' && PAY_META[incPayMode]) ? incPayMode : 'full';
     const meta = PAY_META[mode];
     txt.textContent = meta.label;
     btn.classList.remove('mode-full', 'mode-partial', 'mode-none');
     btn.classList.add(meta.cls);
+    // نظهر حقول المبلغ فقط في حالة الدفع الجزئي
+    host.classList.toggle('v5-collapsed', mode !== 'partial');
   }
 
   function syncTotals() {
     const lines = (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) ? incTestLines : [];
-    const total = lines.reduce((s, l) => s + (l.after !== undefined ? l.after : (l.price || 0)), 0);
-    const extTotal = lines.filter(l => l.isExt).reduce((s, l) => s + (parseFloat(l.extCost) || 0), 0);
-    const round2 = n => Math.round((n || 0) * 100) / 100;
-    const fmt = n => (typeof fmtNum === 'function') ? fmtNum(round2(n)) : String(round2(n));
+    const extLines = lines.filter(l => l.isExt);
+    const total = round2(lines.reduce((s, l) => s + (l.after !== undefined ? l.after : (l.price || 0)), 0));
+    const extTotal = round2(extLines.reduce((s, l) => s + (parseFloat(l.extCost) || 0), 0));
 
     const sf = document.getElementById('v5StickyFinal');
     if (sf && document.activeElement !== sf) {
-      sf.value = lines.length ? round2(total) : '';
+      sf.value = lines.length ? total : '';
     }
-    const extEl = document.getElementById('v5StickyExt');
-    if (extEl) {
-      extEl.textContent = `🔬 خارجي: ${fmt(extTotal)} ج`;
-      extEl.classList.toggle('has-ext', extTotal > 0);
+    const se = document.getElementById('v5StickyExtInput');
+    const seWrap = document.getElementById('v5StickyExtWrap');
+    if (se) {
+      se.disabled = extLines.length === 0;
+      if (document.activeElement !== se) {
+        se.value = extLines.length ? extTotal : '';
+      }
     }
+    if (seWrap) seWrap.classList.toggle('has-ext', extLines.length > 0);
   }
 
   // ربط تغيير حالة السداد
@@ -19516,19 +19654,22 @@ function toggleLineType(i) {
     const _origSetPay = setIncPayMode;
     setIncPayMode = function (mode) {
       const r = _origSetPay.apply(this, arguments);
-      syncPayLabel();
-      // لو اختار دفع كلي أو لم يتم الدفع نقفل القائمة تاني لتوفير المساحة؛ لو جزئي نسيبها مفتوحة لإدخال المبلغ
-      if (mode === 'partial') _v5Open = true;
-      else _v5Open = false;
-      syncPayOpen();
+      syncPayUI();
+      if (mode === 'partial') {
+        setTimeout(() => {
+          const paid = document.getElementById('incPaidAmount');
+          if (paid) { paid.focus(); try { paid.select(); } catch (e) {} }
+        }, 40);
+      }
       return r;
     };
   }
 
-  // ربط إعادة حساب الفاتورة لتحديث الإجمالي وإجمالي الخارجي
+  // منع qaRecalc من إلغاء التوزيع المتساوي أثناء التعديل من الشريط السفلي
   if (typeof qaRecalc === 'function') {
     const _origQR = qaRecalc;
     qaRecalc = function () {
+      if (_skipRecalc) return;
       const r = _origQR.apply(this, arguments);
       syncTotals();
       return r;
@@ -19547,12 +19688,7 @@ function toggleLineType(i) {
     addEntry = function (type) {
       const r = _origAE.apply(this, arguments);
       if (type === 'income') {
-        setTimeout(() => {
-          _v5Open = false;
-          syncPayOpen();
-          syncPayLabel();
-          syncTotals();
-        }, 80);
+        setTimeout(() => { syncPayUI(); syncTotals(); }, 80);
       }
       return r;
     };
@@ -19563,7 +19699,6 @@ function toggleLineType(i) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v5Init);
   else v5Init();
-  // ضمان التهيئة بعد ui-v2-js
   setTimeout(v5Init, 200);
 })();
 </script>
