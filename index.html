@@ -2013,9 +2013,13 @@ body.v4-on-login .v4-fab-backdrop { display: none !important; }
         <div id="incNormalSection">
         <!-- ⚡ إضافة سريعة: بحث واحد بدل الخطوات -->
         <div class="qa-box">
-          <div class="qa-title">⚡ إضافة تحليل — اكتب الاسم واضغط على النتيجة</div>
+          <div class="qa-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <span>⚡ إضافة تحليل — اكتب الاسم واضغط على النتيجة</span>
+            <span id="qaActiveLabHint" style="font-size:11px;font-weight:700;color:var(--accent);"></span>
+          </div>
+          <div id="qaLabFilterBar" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
           <div class="autocomplete-wrap">
-            <input type="text" id="qaSearch" placeholder="🔍 مثال: Globulin" oninput="qaFilter(this.value)" onfocus="qaFilter(this.value)" onkeydown="qaKey(event)" autocomplete="off" lang="en" dir="ltr">
+            <input type="text" id="qaSearch" placeholder="🔍 مثال: GPT أو Globulin" oninput="qaFilter(this.value)" onfocus="qaFilter(this.value)" onkeydown="qaKey(event)" autocomplete="off" lang="en" dir="ltr">
             <div class="autocomplete-list qa-list" id="qaList"></div>
           </div>
           <div class="qa-chips" id="qaChips"></div>
@@ -2539,6 +2543,13 @@ body.v4-on-login .v4-fab-backdrop { display: none !important; }
     <!-- SETTINGS -->
     <div class="tab-panel" id="panel-settings">
       <div class="settings-grid">
+
+        <!-- 🎯 المعمل الخارجي في الاقتراحات -->
+        <div class="settings-card">
+          <h3>🎯 المعمل الخارجي في اقتراحات البحث</h3>
+          <p style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.7;">لما تكتب اسم تحليل (زي <b>GPT</b>) هيظهرلك <b>معملنا</b> + أسعار المعمل الخارجي اللي تحدده هنا فقط (باقي المعامل مش هتظهر في الاقتراحات).</p>
+          <div id="setQaLabFilter" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
 
         <!-- كلمات المرور -->
         <div class="settings-card">
@@ -3262,6 +3273,11 @@ body.v4-on-login .v4-fab-backdrop { display: none !important; }
       <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:4px;">🎯 المعامل الخارجية اللي بتعامل معاها</div>
       <p style="font-size:12px;color:var(--text3);margin:0 0 12px;">اللي تختاره بس هو اللي هيظهر في التسجيل (البحث، الأزرار السريعة، اختيار المعمل). لو اخترت معمل واحد بيتحدد تلقائياً مع كل تحليل خارجي.</p>
       <div id="extLabsToggles" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;">🔎 إظهار اقتراحات البحث من معمل خارجي واحد فقط</div>
+        <p style="font-size:12px;color:var(--text3);margin:0 0 10px;">لو اخترت معمل واحد (مثلاً <b>يونيت</b>)، لما تكتب أول حرف من أي تحليل في شاشة الدخل هيظهرلك <b>معملنا + يونيت فقط</b>.</p>
+        <div id="extQaLabFilter" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
     </div>
 
     <!-- Sub-tabs: النيل / رويال -->
@@ -4070,7 +4086,7 @@ initFirebase(FB_CONFIG);
 
 // ⚠️ رقم إصدار التطبيق — لازم يتزوّد (آخر رقم) مع كل تعديل في الكود
 // عشان لما ينُشر على GitHub تعرف وقت الفتح إنه اتحدّث فعلاً
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const MONTH_ICONS = ['❄️','💐','🌱','🌸','☀️','🌊','🌞','🌻','🍂','🎃','🍁','🎄'];
@@ -17653,15 +17669,73 @@ function toggleExtLabEnabled(lab, on) {
   else if (!on) cur = cur.filter(x => x !== lab);
   if (!cur.length) { toast('لازم يفضل معمل خارجي واحد على الأقل', 'error'); renderExtLabsToggles(); return; }
   state.extLabsEnabled = EXT_LAB_DEFS.map(d => d.lab).filter(x => cur.includes(x));
+  // لو المعمل المختار للاقتراحات اتقفل، نرجّع الاقتراحات للكل
+  if (state.qaPreferredLab && !cur.includes(state.qaPreferredLab)) {
+    state.qaPreferredLab = '';
+    try { localStorage.removeItem('nakhba_qaPreferredLab'); } catch (e) {}
+  }
   saveLocalState();
   scheduleSyncToGS();
   renderExtLabsToggles();
   renderIncLabQuick();
+  renderQaLabSelectors();
   toast('✅ تم حفظ المعامل الخارجية المفعّلة', 'success');
+}
+function getQaPreferredLab() {
+  const en = enabledLabNames();
+  let p = (typeof state !== 'undefined' && state.qaPreferredLab !== undefined) ? String(state.qaPreferredLab || '').trim() : '';
+  if (!p) {
+    try { p = (localStorage.getItem('nakhba_qaPreferredLab') || '').trim(); } catch (e) {}
+  }
+  if (p && en.includes(p)) return p;
+  return ''; // الكل (كل المعامل المفعّلة)
+}
+function setQaPreferredLab(lab) {
+  const val = (lab || '').trim();
+  const en = enabledLabNames();
+  const clean = (val && en.includes(val)) ? val : '';
+  if (typeof state !== 'undefined') state.qaPreferredLab = clean;
+  try {
+    if (clean) localStorage.setItem('nakhba_qaPreferredLab', clean);
+    else localStorage.removeItem('nakhba_qaPreferredLab');
+  } catch (e) {}
+  if (clean) qaSetLastLab(clean);
+  if (typeof saveLocalState === 'function') saveLocalState();
+  if (typeof scheduleSyncToGS === 'function') scheduleSyncToGS();
+  renderQaLabSelectors();
+  const qi = document.getElementById('qaSearch');
+  if (qi && qi.value.trim()) qaFilter(qi.value);
+  toast(clean ? `✅ الاقتراحات الآن: معملنا + ${clean} فقط` : '✅ الاقتراحات الآن: معملنا + كل المعامل', 'success');
+}
+function renderQaLabSelectors() {
+  const defs = getEnabledLabDefs();
+  const active = getQaPreferredLab();
+  const hint = document.getElementById('qaActiveLabHint');
+  if (hint) hint.textContent = active ? `🎯 معملنا + ${active} فقط` : '🌐 معملنا + كل المعامل';
+
+  const makeHtml = (prefix) => {
+    const allOn = !active;
+    const allBtn = `<button type="button" onclick="setQaPreferredLab('')" class="v4-chip" style="${allOn ? 'background:linear-gradient(135deg,var(--primary-light),var(--accent));color:#fff;border-color:transparent;' : ''}">🌐 الكل</button>`;
+    const labBtns = defs.map(d => {
+      const on = active === d.lab;
+      return `<button type="button" onclick="setQaPreferredLab('${d.lab}')" class="v4-chip" style="${on ? `background:rgba(${d.rgb},0.22);border-color:rgba(${d.rgb},0.85);color:${d.txt};font-weight:900;` : ''}">${d.icon} ${d.lab}${prefix === 'full' ? ' فقط' : ''}</button>`;
+    }).join('');
+    return (prefix === 'bar' ? '<span class="v4-chip-lbl">المعمل الخارجي:</span>' : '') + allBtn + labBtns;
+  };
+
+  const bar = document.getElementById('qaLabFilterBar');
+  if (bar) bar.innerHTML = makeHtml('bar');
+  const setBox = document.getElementById('setQaLabFilter');
+  if (setBox) setBox.innerHTML = makeHtml('full');
+  const extBox = document.getElementById('extQaLabFilter');
+  if (extBox) extBox.innerHTML = makeHtml('full');
 }
 const QA_LABS = () => {
   const o = {};
-  getEnabledLabDefs().forEach(d => { o[d.lab] = state[d.listKey] || []; });
+  const pref = getQaPreferredLab();
+  getEnabledLabDefs().forEach(d => {
+    if (!pref || d.lab === pref) o[d.lab] = state[d.listKey] || [];
+  });
   return o;
 };
 function qaRound2(n) { return parseFloat((n || 0).toFixed(2)); }
@@ -17713,8 +17787,10 @@ function qaFilter(val) {
     res.push({ kind: 'int', name: t.name, price: t.price || 0 });
   });
   const labs = QA_LABS();
-  Object.keys(labs).forEach(lab => {
-    labs[lab].filter(t => t.name.toLowerCase().includes(lc) || matchesQuery(t.name, raw)).slice(0, 4).forEach(t => {
+  const labNames = Object.keys(labs);
+  const extLimit = labNames.length === 1 ? 8 : 4;
+  labNames.forEach(lab => {
+    labs[lab].filter(t => t.name.toLowerCase().includes(lc) || matchesQuery(t.name, raw)).slice(0, extLimit).forEach(t => {
       res.push({ kind: 'ext', name: t.name, cost: t.price || 0, lab });
     });
   });
@@ -19026,8 +19102,9 @@ function toggleLineType(i) {
       const r = _origST.apply(this, arguments);
       try {
         syncLoginBodyClass();
-        if (id === 'income') { buildRecentPatientsBar(); updateIncStatus(); }
+        if (id === 'income') { buildRecentPatientsBar(); updateIncStatus(); if (typeof renderQaLabSelectors === 'function') renderQaLabSelectors(); }
         if (id === 'expense') buildExpensePresets();
+        if (id === 'settings' || id === 'ext-tests') { if (typeof renderQaLabSelectors === 'function') renderQaLabSelectors(); }
       } catch (e) {}
       return r;
     };
@@ -19051,6 +19128,7 @@ function toggleLineType(i) {
     buildRecentPatientsBar();
     buildExpensePresets();
     updateIncStatus();
+    if (typeof renderQaLabSelectors === 'function') renderQaLabSelectors();
     syncLoginBodyClass();
     const app = document.getElementById('appScreen');
     if (app && window.MutationObserver) {
