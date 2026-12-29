@@ -1845,6 +1845,83 @@ html[data-theme="light"] .ce-head h3 span { color: #dc2626; }
 .ce-actions .btn-primary { flex: 1; padding: 12px; font-size: 14.5px; }
 .ce-actions .btn-sm { padding: 12px 16px; }
 </style>
+<style id="ui-v5">
+/* ═══════════════════════════════════════════════════════════
+   UI v5 — الشريط السفلي المثبت: دفع كلي قابل للفتح + إجمالي قابل للتعديل + خارجي مثبت
+   ═══════════════════════════════════════════════════════════ */
+.inc-sticky-bar {
+  gap: 8px !important;
+  padding: 10px 12px !important;
+}
+#incPayHost.v5-collapsed {
+  display: none !important;
+}
+.v5-sticky-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.v5-pay-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 12px; border-radius: 10px;
+  border: 1.5px solid var(--success);
+  background: var(--v3-success-soft);
+  color: var(--success);
+  font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+  transition: all .18s var(--ease);
+}
+.v5-pay-toggle.mode-partial {
+  border-color: var(--accent2);
+  background: var(--v3-warn-soft);
+  color: var(--accent2);
+}
+.v5-pay-toggle.mode-none {
+  border-color: var(--danger);
+  background: var(--v3-danger-soft);
+  color: var(--danger);
+}
+.v5-pay-toggle .v5-chev { font-size: 10px; transition: transform .18s var(--ease); }
+.v5-pay-toggle.open .v5-chev { transform: rotate(180deg); }
+
+.v5-sticky-final {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px 4px 6px; border-radius: 10px;
+  border: 1px solid var(--v3-border-strong);
+  background: var(--v3-input-bg);
+  flex: 1 1 130px; min-width: 120px; max-width: 190px;
+}
+.v5-sticky-final label {
+  font-size: 11px; font-weight: 800; color: var(--text2);
+  white-space: nowrap; margin: 0;
+}
+.v5-sticky-final input {
+  width: 100%; min-width: 0; padding: 4px 6px !important;
+  border: none !important; background: transparent !important;
+  color: var(--text); font-family: 'Cairo', sans-serif;
+  font-size: 14px !important; font-weight: 900; text-align: center;
+  font-variant-numeric: tabular-nums; outline: none; box-shadow: none !important;
+}
+.v5-sticky-ext {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 10px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--v3-surface-soft);
+  color: var(--text3);
+  font-size: 12px; font-weight: 800; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.v5-sticky-ext.has-ext {
+  border-color: rgba(239,35,60,0.4);
+  background: var(--v3-danger-soft);
+  color: #ff6b7a;
+}
+html[data-theme="light"] .v5-sticky-ext.has-ext { color: #dc2626; }
+@media (max-width: 600px) {
+  .v5-sticky-meta { gap: 6px; }
+  .v5-pay-toggle { padding: 6px 10px; font-size: 12px; }
+  .v5-sticky-final { flex: 1 1 115px; max-width: none; }
+  .v5-sticky-ext { padding: 6px 9px; font-size: 11.5px; }
+}
+</style>
 </head>
 <body>
 
@@ -4158,7 +4235,7 @@ initFirebase(FB_CONFIG);
 
 // ⚠️ رقم إصدار التطبيق — لازم يتزوّد (آخر رقم) مع كل تعديل في الكود
 // عشان لما ينُشر على GitHub تعرف وقت الفتح إنه اتحدّث فعلاً
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.3.3';
 
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const MONTH_ICONS = ['❄️','💐','🌱','🌸','☀️','🌊','🌞','🌻','🍂','🎃','🍁','🎄'];
@@ -19337,6 +19414,157 @@ function toggleLineType(i) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v4Init);
   else v4Init();
+})();
+</script>
+<script id="ui-v5-js">
+/* ═══════════════════════════════════════════════════════════
+   UI v5 JS — الشريط السفلي المثبت في شاشة تسجيل الدخل
+   1) زر واحد لحالة السداد (افتراضي: دفع كلي) يفتح الاختيارات عند الضغط
+   2) حقل إجمالي الفاتورة قابل للتعديل مباشرة من الشريط المثبت
+   3) إجمالي تكلفة الخارجي مثبت وظاهر دايماً
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const PAY_META = {
+    full:    { label: '✅ دفع كلي',       cls: 'mode-full' },
+    partial: { label: '⚠️ دفع جزئي',      cls: 'mode-partial' },
+    none:    { label: '❌ لم يتم الدفع',  cls: 'mode-none' }
+  };
+
+  let _v5Open = false;
+
+  function ensureStickyMeta() {
+    const bar = document.querySelector('.inc-sticky-bar');
+    const host = document.getElementById('incPayHost');
+    if (!bar || !host) return false;
+
+    if (!document.getElementById('v5StickyMeta')) {
+      const meta = document.createElement('div');
+      meta.id = 'v5StickyMeta';
+      meta.className = 'v5-sticky-meta';
+      meta.innerHTML = `
+        <button type="button" id="v5PayToggle" class="v5-pay-toggle mode-full" title="اضغط لتغيير حالة السداد">
+          <span id="v5PayToggleTxt">✅ دفع كلي</span>
+          <span class="v5-chev">▾</span>
+        </button>
+        <div class="v5-sticky-final" title="عدّل إجمالي الفاتورة مباشرة">
+          <label for="v5StickyFinal">إجمالي:</label>
+          <input type="number" id="v5StickyFinal" inputmode="decimal" min="0" step="any" placeholder="0">
+        </div>
+        <div class="v5-sticky-ext" id="v5StickyExt" title="إجمالي تكلفة التحاليل الخارجية">🔬 خارجي: 0 ج</div>
+      `;
+      bar.insertBefore(meta, host);
+
+      document.getElementById('v5PayToggle').addEventListener('click', () => {
+        _v5Open = !_v5Open;
+        syncPayOpen();
+      });
+
+      const sf = document.getElementById('v5StickyFinal');
+      sf.addEventListener('focus', () => { try { sf.select(); } catch (e) {} });
+      sf.addEventListener('input', () => {
+        if (typeof onInvFinal === 'function') onInvFinal(sf.value);
+      });
+    }
+
+    syncPayOpen();
+    syncPayLabel();
+    syncTotals();
+    return true;
+  }
+
+  function syncPayOpen() {
+    const host = document.getElementById('incPayHost');
+    const btn = document.getElementById('v5PayToggle');
+    if (!host || !btn) return;
+    host.classList.toggle('v5-collapsed', !_v5Open);
+    btn.classList.toggle('open', _v5Open);
+  }
+
+  function syncPayLabel() {
+    const btn = document.getElementById('v5PayToggle');
+    const txt = document.getElementById('v5PayToggleTxt');
+    if (!btn || !txt) return;
+    const mode = (typeof incPayMode !== 'undefined' && PAY_META[incPayMode]) ? incPayMode : 'full';
+    const meta = PAY_META[mode];
+    txt.textContent = meta.label;
+    btn.classList.remove('mode-full', 'mode-partial', 'mode-none');
+    btn.classList.add(meta.cls);
+  }
+
+  function syncTotals() {
+    const lines = (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) ? incTestLines : [];
+    const total = lines.reduce((s, l) => s + (l.after !== undefined ? l.after : (l.price || 0)), 0);
+    const extTotal = lines.filter(l => l.isExt).reduce((s, l) => s + (parseFloat(l.extCost) || 0), 0);
+    const round2 = n => Math.round((n || 0) * 100) / 100;
+    const fmt = n => (typeof fmtNum === 'function') ? fmtNum(round2(n)) : String(round2(n));
+
+    const sf = document.getElementById('v5StickyFinal');
+    if (sf && document.activeElement !== sf) {
+      sf.value = lines.length ? round2(total) : '';
+    }
+    const extEl = document.getElementById('v5StickyExt');
+    if (extEl) {
+      extEl.textContent = `🔬 خارجي: ${fmt(extTotal)} ج`;
+      extEl.classList.toggle('has-ext', extTotal > 0);
+    }
+  }
+
+  // ربط تغيير حالة السداد
+  if (typeof setIncPayMode === 'function') {
+    const _origSetPay = setIncPayMode;
+    setIncPayMode = function (mode) {
+      const r = _origSetPay.apply(this, arguments);
+      syncPayLabel();
+      // لو اختار دفع كلي أو لم يتم الدفع نقفل القائمة تاني لتوفير المساحة؛ لو جزئي نسيبها مفتوحة لإدخال المبلغ
+      if (mode === 'partial') _v5Open = true;
+      else _v5Open = false;
+      syncPayOpen();
+      return r;
+    };
+  }
+
+  // ربط إعادة حساب الفاتورة لتحديث الإجمالي وإجمالي الخارجي
+  if (typeof qaRecalc === 'function') {
+    const _origQR = qaRecalc;
+    qaRecalc = function () {
+      const r = _origQR.apply(this, arguments);
+      syncTotals();
+      return r;
+    };
+  }
+  if (typeof renderIncLines === 'function') {
+    const _origRL = renderIncLines;
+    renderIncLines = function () {
+      const r = _origRL.apply(this, arguments);
+      syncTotals();
+      return r;
+    };
+  }
+  if (typeof addEntry === 'function') {
+    const _origAE = addEntry;
+    addEntry = function (type) {
+      const r = _origAE.apply(this, arguments);
+      if (type === 'income') {
+        setTimeout(() => {
+          _v5Open = false;
+          syncPayOpen();
+          syncPayLabel();
+          syncTotals();
+        }, 80);
+      }
+      return r;
+    };
+  }
+
+  function v5Init() {
+    ensureStickyMeta();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v5Init);
+  else v5Init();
+  // ضمان التهيئة بعد ui-v2-js
+  setTimeout(v5Init, 200);
 })();
 </script>
 </body>
