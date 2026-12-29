@@ -1128,6 +1128,651 @@ input[type=date], input[type=month], input[type=time] { color-scheme:dark; }
   .inc-pay-host #incDueFields > div[style*="font-size:18px"] { display:none; }
   .inc-pay-host #incDueDisplay { font-size:12px !important; padding:6px 10px !important; }
 </style>
+<style id="ui-v3">
+/* ═══════════════════════════════════════════════════════════
+   UI v3 — تحديث عصري وتفاعلي (وضع نهاري/ليلي + لوحة تحكم أذكى)
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --v3-radius: 16px;
+  --v3-radius-sm: 12px;
+  --v3-surface-soft: rgba(255,255,255,0.035);
+  --v3-surface-hover: rgba(0,180,216,0.09);
+  --v3-border-strong: rgba(0,180,216,0.28);
+  --v3-shadow-soft: 0 6px 24px rgba(0,0,0,0.24);
+  --v3-shadow-hover: 0 12px 32px rgba(0,0,0,0.34);
+  --v3-topbar-bg: rgba(9,20,36,0.88);
+  --v3-sidebar-bg: linear-gradient(180deg, #0b182a 0%, #081220 100%);
+  --v3-th-bg: #0c1d33;
+  --v3-input-bg: rgba(255,255,255,0.045);
+  --v3-chart-grid: rgba(138,180,208,0.12);
+  --v3-chart-tick: #8ab4d0;
+  --v3-accent-soft: rgba(0,180,216,0.13);
+  --v3-success-soft: rgba(6,214,160,0.12);
+  --v3-danger-soft: rgba(239,35,60,0.12);
+  --v3-warn-soft: rgba(247,127,0,0.13);
+}
+
+/* ── الوضع النهاري (Light Mode) — مريح جداً لإضاءة المعمل ── */
+html[data-theme="light"] {
+  --primary: #0369a1;
+  --primary-light: #0284c7;
+  --accent: #0284c7;
+  --accent2: #d97706;
+  --success: #059669;
+  --danger: #dc2626;
+  --bg: #f1f5f9;
+  --bg2: #e2e8f0;
+  --bg3: #dbeafe;
+  --card: #ffffff;
+  --card2: #f8fafc;
+  --border: rgba(15,23,42,0.10);
+  --text: #0f172a;
+  --text2: #475569;
+  --text3: #64748b;
+  --glow: 0 0 0 3px rgba(2,132,199,0.14);
+  --shadow: 0 8px 30px rgba(15,23,42,0.08);
+  --v3-surface-soft: rgba(15,23,42,0.03);
+  --v3-surface-hover: rgba(2,132,199,0.08);
+  --v3-border-strong: rgba(2,132,199,0.32);
+  --v3-shadow-soft: 0 4px 18px rgba(15,23,42,0.06);
+  --v3-shadow-hover: 0 10px 28px rgba(15,23,42,0.11);
+  --v3-topbar-bg: rgba(255,255,255,0.88);
+  --v3-sidebar-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --v3-th-bg: #f1f5f9;
+  --v3-input-bg: #f8fafc;
+  --v3-chart-grid: rgba(15,23,42,0.08);
+  --v3-chart-tick: #475569;
+  --v3-accent-soft: rgba(2,132,199,0.10);
+  --v3-success-soft: rgba(5,150,105,0.10);
+  --v3-danger-soft: rgba(220,38,38,0.09);
+  --v3-warn-soft: rgba(217,119,6,0.10);
+}
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 75% 45% at 15% 0%, rgba(2,132,199,0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 85% 90%, rgba(5,150,105,0.07) 0%, transparent 55%),
+    linear-gradient(180deg, #f1f5f9 0%, #e9eef5 100%);
+}
+html[data-theme="light"] input[type=date],
+html[data-theme="light"] input[type=month],
+html[data-theme="light"] input[type=time] { color-scheme: light; }
+html[data-theme="light"] .field select,
+html[data-theme="light"] .filter-bar select,
+html[data-theme="light"] .form-group select,
+html[data-theme="light"] .modal select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] .topbar { border-bottom-color: rgba(15,23,42,0.09); box-shadow: 0 2px 14px rgba(15,23,42,0.05); }
+html[data-theme="light"] .tabs.desktop-tabs { border-left-color: rgba(15,23,42,0.08); }
+html[data-theme="light"] .mobile-nav { background: rgba(255,255,255,0.92); border-color: rgba(15,23,42,0.10); box-shadow: 0 8px 28px rgba(15,23,42,0.14); }
+html[data-theme="light"] .inc-sticky-bar { background: rgba(255,255,255,0.95); box-shadow: 0 -4px 20px rgba(15,23,42,0.10); }
+html[data-theme="light"] .table-wrap div[style*="overflow-x"] thead th,
+html[data-theme="light"] th { background: var(--v3-th-bg) !important; color: var(--text2) !important; }
+html[data-theme="light"] tbody tr:nth-child(even) td { background: rgba(15,23,42,0.02); }
+html[data-theme="light"] tbody tr:hover td { background: rgba(2,132,199,0.06); }
+html[data-theme="light"] .login-box { box-shadow: 0 20px 60px rgba(15,23,42,0.12); }
+html[data-theme="light"] .form-group select,
+html[data-theme="light"] .form-group input,
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field select,
+html[data-theme="light"] .field textarea,
+html[data-theme="light"] .filter-bar select,
+html[data-theme="light"] .filter-bar input,
+html[data-theme="light"] .table-search,
+html[data-theme="light"] .fx-search,
+html[data-theme="light"] .fx-in {
+  background-color: var(--v3-input-bg);
+  color: var(--text);
+}
+html[data-theme="light"] .fx-formula { background: rgba(15,23,42,0.04); }
+html[data-theme="light"] .fx-formula pre { color: var(--primary); }
+html[data-theme="light"] .modal-overlay,
+html[data-theme="light"] #fxQS { background: rgba(15,23,42,0.42); }
+html[data-theme="light"] .fx-toolbar { background: transparent; }
+html[data-theme="light"] .modal::before { background: rgba(15,23,42,0.2); }
+html[data-theme="light"] .qa-item.qa-ext .qa-pr { color: #dc2626; }
+html[data-theme="light"] .qa-chip.ext { color: #dc2626; }
+
+/* ── الهيدر العلوي العصري ── */
+.topbar {
+  background: var(--v3-topbar-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+  transition: background .25s var(--ease), border-color .25s var(--ease);
+}
+.topbar-brand h1 { letter-spacing: -0.2px; }
+.topbar-brand .logo-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  font-size: 20px; box-shadow: 0 4px 14px rgba(0,180,216,0.28);
+}
+
+/* زر البحث الواضح في الهيدر */
+.v3-search-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--v3-surface-soft);
+  color: var(--text2); font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all .2s var(--ease);
+}
+.v3-search-pill:hover { border-color: var(--v3-border-strong); color: var(--accent); background: var(--v3-accent-soft); }
+.v3-search-pill .v3-kbd {
+  font-size: 10px; font-weight: 700; direction: ltr;
+  padding: 1px 6px; border-radius: 6px;
+  background: var(--card2); border: 1px solid var(--border); color: var(--text3);
+}
+@media (max-width: 780px) {
+  .v3-search-pill .v3-stxt, .v3-search-pill .v3-kbd { display: none; }
+  .v3-search-pill { padding: 7px 10px; }
+}
+.fx-qs-btn.v3-hidden { display: none !important; }
+
+/* زر تبديل الثيم */
+.v3-theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--v3-surface-soft);
+  color: var(--text); font-size: 16px; cursor: pointer;
+  transition: all .2s var(--ease);
+}
+.v3-theme-btn:hover { border-color: var(--v3-border-strong); background: var(--v3-accent-soft); transform: rotate(12deg); }
+.v3-theme-btn:active { transform: scale(.93); }
+
+/* ── شاشة تسجيل الدخول المحسّنة ── */
+.login-box {
+  backdrop-filter: blur(18px);
+  border-radius: 26px;
+  border: 1px solid var(--v3-border-strong);
+  box-shadow: var(--v3-shadow-hover);
+  animation: uiPop .35s var(--ease);
+}
+.login-logo .icon {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 74px; height: 74px; margin: 0 auto 14px !important;
+  border-radius: 22px; font-size: 38px !important;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  box-shadow: 0 10px 28px rgba(0,180,216,0.32);
+  filter: none !important;
+}
+.login-user-icon { border-radius: 16px; padding: 14px 16px; transition: all .22s var(--ease); }
+.login-user-icon:hover { transform: translateY(-2px); }
+.login-user-icon.active { transform: translateY(-2px); }
+.v3-pwd-wrap { position: relative; }
+.v3-pwd-wrap input { padding-left: 46px !important; }
+.v3-pwd-eye {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 9px;
+  border: none; background: transparent; color: var(--text3);
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .18s;
+}
+.v3-pwd-eye:hover { background: var(--v3-surface-hover); color: var(--accent); }
+.btn-login {
+  border-radius: 14px; padding: 14px; font-size: 15.5px;
+  transition: transform .18s var(--ease), box-shadow .22s var(--ease);
+}
+.btn-login:active { transform: scale(.98); }
+
+/* ── السايدبار الجانبي مع عناوين المجموعات ── */
+@media (min-width: 1100px) {
+  .tabs.desktop-tabs {
+    background: var(--v3-sidebar-bg) !important;
+    padding: 14px 12px 28px;
+  }
+  .v3-nav-group {
+    font-size: 10.5px; font-weight: 800; color: var(--text3);
+    padding: 12px 12px 4px; letter-spacing: 0.2px;
+    user-select: none; display: flex; align-items: center; gap: 6px;
+  }
+  .v3-nav-group:first-of-type { padding-top: 6px; }
+  .v3-nav-group::after {
+    content: ''; flex: 1; height: 1px; background: var(--border); opacity: 0.8;
+  }
+  html.side-collapsed .v3-nav-group { display: none; }
+  .tab-btn {
+    border-radius: 11px; padding: 9.5px 12px; font-size: 13px;
+    transition: background .18s var(--ease), color .18s var(--ease), transform .15s var(--ease);
+  }
+  .tab-btn.active {
+    background: var(--v3-accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 800;
+    border-color: var(--v3-border-strong) !important;
+    box-shadow: inset -3px 0 0 var(--accent);
+  }
+}
+
+/* ── كروت الإجراءات السريعة على لوحة التحكم ── */
+.fx-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.fx-quick button {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: right;
+  gap: 11px !important;
+  padding: 12px 14px !important;
+  border-radius: var(--v3-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  box-shadow: var(--v3-shadow-soft);
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.fx-quick button:hover {
+  transform: translateY(-2px);
+  border-color: var(--v3-border-strong) !important;
+  box-shadow: var(--v3-shadow-hover);
+}
+.fx-quick button .v3-qa-ico {
+  width: 40px; height: 40px; border-radius: 12px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 19px !important;
+  background: var(--v3-accent-soft);
+}
+.fx-quick button[data-go="income"] .v3-qa-ico { background: var(--v3-success-soft); }
+.fx-quick button[data-go="expense"] .v3-qa-ico { background: var(--v3-danger-soft); }
+.fx-quick button[data-go="patients"] .v3-qa-ico { background: var(--v3-accent-soft); }
+.fx-quick button[data-go="prices"] .v3-qa-ico { background: var(--v3-warn-soft); }
+.fx-quick button[data-go="formulas"] .v3-qa-ico { background: rgba(168,85,247,0.14); }
+.fx-quick button[data-go="sync"] .v3-qa-ico { background: var(--v3-surface-hover); }
+.fx-quick button .v3-qa-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.fx-quick button .v3-qa-txt b { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-quick button .v3-qa-txt small { font-size: 10.5px; color: var(--text3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+  .fx-quick { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+  .fx-quick button { padding: 10px 10px !important; gap: 8px !important; }
+  .fx-quick button .v3-qa-ico { width: 34px; height: 34px; border-radius: 10px; font-size: 16px !important; }
+  .fx-quick button .v3-qa-txt small { display: none; }
+}
+
+/* ── شريط الفلاتر السريعة (Presets) على لوحة التحكم ── */
+.v3-preset-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--v3-radius);
+  box-shadow: var(--v3-shadow-soft);
+}
+.v3-presets {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0;
+}
+.v3-preset-btn {
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--v3-surface-soft);
+  color: var(--text2);
+  font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: all .18s var(--ease);
+}
+.v3-preset-btn:hover { border-color: var(--v3-border-strong); color: var(--accent); background: var(--v3-accent-soft); }
+.v3-preset-btn.active {
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 3px 12px rgba(0,180,216,0.28);
+}
+.v3-adv-toggle {
+  padding: 6px 12px; border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: transparent; color: var(--text3);
+  font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all .18s;
+}
+.v3-adv-toggle:hover, .v3-adv-toggle.open { border-color: var(--v3-border-strong); color: var(--accent); border-style: solid; }
+.v3-adv-filters { display: none; margin-bottom: 12px; animation: fxFade .2s ease; }
+.v3-adv-filters.open { display: block; }
+@media (max-width: 600px) {
+  .v3-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .v3-presets::-webkit-scrollbar { display: none; }
+}
+
+/* ── شريط التنبيهات الذكية ── */
+.v3-alerts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.v3-alerts:empty { display: none; margin: 0; }
+.v3-alert-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 12px;
+  font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; border: 1px solid transparent;
+  transition: transform .15s var(--ease), box-shadow .18s var(--ease);
+}
+.v3-alert-chip:hover { transform: translateY(-1px); box-shadow: var(--v3-shadow-soft); }
+.v3-alert-chip.danger { background: var(--v3-danger-soft); border-color: rgba(239,35,60,0.28); color: var(--danger); }
+.v3-alert-chip.warn { background: var(--v3-warn-soft); border-color: rgba(247,127,0,0.3); color: var(--accent2); }
+.v3-alert-chip b { font-weight: 900; }
+
+/* ── كروت KPI العلوية + ملخص الـ Waterfall التفاعلي ── */
+.v3-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.v3-kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--v3-radius);
+  padding: 16px 16px 14px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--v3-shadow-soft);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.v3-kpi:hover { transform: translateY(-2px); box-shadow: var(--v3-shadow-hover); border-color: var(--v3-border-strong); }
+.v3-kpi::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent);
+}
+.v3-kpi.k-green::before { background: linear-gradient(90deg, transparent, var(--success)); }
+.v3-kpi.k-blue::before { background: linear-gradient(90deg, transparent, var(--accent)); }
+.v3-kpi.k-red::before { background: linear-gradient(90deg, transparent, var(--danger)); }
+.v3-kpi.k-amber::before { background: linear-gradient(90deg, transparent, var(--accent2)); }
+.v3-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.v3-kpi-lbl { font-size: 12px; font-weight: 700; color: var(--text2); }
+.v3-kpi-pill {
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: var(--v3-accent-soft); color: var(--accent); white-space: nowrap;
+}
+.v3-kpi-pill.pos { background: var(--v3-success-soft); color: var(--success); }
+.v3-kpi-pill.neg { background: var(--v3-danger-soft); color: var(--danger); }
+.v3-kpi-val {
+  font-size: clamp(20px, 2.3vw, 27px); font-weight: 900; color: var(--text);
+  font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+.v3-kpi-sub { font-size: 11px; color: var(--text3); margin-top: 4px; font-weight: 600; }
+
+/* ── قسم الرسوم البيانية التفاعلية (Chart.js) ── */
+.v3-charts-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+@media (max-width: 960px) { .v3-charts-grid { grid-template-columns: 1fr; } }
+.v3-chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--v3-radius);
+  padding: 16px 18px;
+  box-shadow: var(--v3-shadow-soft);
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.v3-chart-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
+}
+.v3-chart-head h3 { font-size: 14px; font-weight: 800; color: var(--text); margin: 0; }
+.v3-chart-head small { font-size: 11px; color: var(--text3); font-weight: 600; }
+.v3-chart-canvas-wrap { position: relative; height: 240px; width: 100%; min-width: 0; }
+.v3-chart-empty {
+  height: 220px; display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 13px; text-align: center;
+  border: 1px dashed var(--border); border-radius: 12px;
+}
+
+/* ── تحسين تفاصيل الـ Waterfall الحالية في #statsGrid ── */
+#panel-dash .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#panel-dash .stat-card {
+  border-radius: var(--v3-radius);
+  box-shadow: var(--v3-shadow-soft);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+}
+#panel-dash .dash-clickable:hover { border-color: var(--v3-border-strong); }
+
+/* ── تحسين عام للمدخلات والأزرار والبطاقات ── */
+.form-card, .table-wrap, .chart-wrap, .settings-card, .month-card, .inv-card, .patient-card {
+  border-radius: var(--v3-radius);
+  box-shadow: var(--v3-shadow-soft);
+  border-color: var(--border);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.btn-primary {
+  border-radius: var(--v3-radius-sm);
+  transition: transform .16s var(--ease), box-shadow .2s var(--ease), opacity .2s;
+}
+.btn-sm { border-radius: 10px; transition: all .16s var(--ease); }
+.top-tests-btn, #topTestsIntBtn, #topTestsExtBtn {
+  border-radius: 14px !important;
+  box-shadow: var(--v3-shadow-soft);
+  transition: all .2s var(--ease);
+}
+#topTestsIntBtn:hover, #topTestsExtBtn:hover { transform: translateY(-1px); box-shadow: var(--v3-shadow-hover); }
+
+@media (max-width: 600px) {
+  .v3-kpi-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v3-kpi { padding: 12px 12px 10px; }
+  .v3-kpi-val { font-size: 19px; }
+  .v3-chart-canvas-wrap { height: 210px; }
+  .v3-chart-card { padding: 14px 12px; }
+}
+</style>
+<style id="ui-v4">
+/* ═══════════════════════════════════════════════════════════
+   UI v4 — أقصى سهولة وتفاعل (شرائح سريعة + زر عائم + اختصارات)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── شريط تقدم التمرير العلوي ── */
+.v4-scroll-prog {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  z-index: 1200; pointer-events: none; background: transparent;
+}
+.v4-scroll-prog-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--primary-light), var(--accent), var(--success));
+  border-radius: 0 3px 3px 0;
+  transition: width 0.08s linear;
+}
+
+/* ── تحسين تباين أزرار التمرير (▲/▼) ── */
+.scroll-nav button {
+  background: var(--card) !important;
+  border: 1px solid var(--v3-border-strong) !important;
+  color: var(--text) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35) !important;
+  opacity: 0.92 !important;
+  transition: all .18s var(--ease) !important;
+}
+.scroll-nav button:hover:not(:disabled) {
+  background: var(--v3-accent-soft) !important;
+  color: var(--accent) !important;
+  transform: scale(1.06);
+}
+.scroll-nav button:disabled {
+  opacity: 0.42 !important;
+  color: var(--text2) !important;
+}
+
+/* ── أشرطة التمرير (Scrollbars) العصرية ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(138,180,208,0.28); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.18); }
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+/* ── شرائح سريعة عامة (مرضى، مصروفات، مبالغ) ── */
+.v4-chip-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 8px 0 14px;
+}
+.v4-chip-bar.compact { margin: 6px 0 0; }
+.v4-chip-lbl {
+  font-size: 11px; font-weight: 800; color: var(--text3);
+  margin-left: 2px; white-space: nowrap;
+}
+.v4-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--v3-surface-soft);
+  color: var(--text2);
+  font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: all .16s var(--ease);
+}
+.v4-chip:hover {
+  border-color: var(--v3-border-strong);
+  background: var(--v3-accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.v4-chip:active { transform: scale(.96); }
+.v4-chip.amt {
+  padding: 4px 10px; font-size: 11.5px; direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.v4-chip.amt.clear { color: var(--danger); border-color: rgba(239,35,60,0.28); direction: rtl; }
+.v4-chip.amt.clear:hover { background: var(--v3-danger-soft); border-color: var(--danger); }
+.v4-chip.exp { border-color: rgba(247,127,0,0.25); }
+.v4-chip.exp:hover { background: var(--v3-warn-soft); border-color: var(--accent2); color: var(--accent2); }
+.v4-chip.pat { border-color: rgba(0,180,216,0.22); }
+.v4-chip.reset-btn {
+  margin-right: auto;
+  color: var(--text3); font-size: 11.5px;
+}
+.v4-chip.reset-btn:hover { color: var(--danger); border-color: rgba(239,35,60,0.3); background: var(--v3-danger-soft); }
+
+/* ── شريط حالة سريع أعلى نموذج الدخل ── */
+.v4-inc-head-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.v4-inc-head-bar .sec-title { margin-bottom: 0 !important; }
+.v4-inc-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; color: var(--text2);
+  background: var(--v3-surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px;
+}
+.v4-inc-status b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.v4-inc-kbd {
+  font-size: 10.5px; color: var(--text3); font-weight: 700;
+  padding: 2px 7px; border-radius: 6px; direction: ltr;
+  background: var(--card2); border: 1px solid var(--border);
+}
+@media (max-width: 680px) { .v4-inc-kbd { display: none; } }
+
+/* ── الزر العائم السريع (Speed-Dial FAB) ── */
+.v4-fab-wrap {
+  position: fixed; left: 18px; bottom: 22px; z-index: 980;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+}
+@media (max-width: 600px) {
+  .v4-fab-wrap { left: 12px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+.v4-fab-btn {
+  width: 54px; height: 54px; border-radius: 18px;
+  border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  color: #fff; font-size: 26px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 26px rgba(0,180,216,0.42);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-radius .22s var(--ease);
+}
+.v4-fab-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 32px rgba(0,180,216,0.52); }
+.v4-fab-btn:active { transform: scale(.94); }
+.v4-fab-wrap.open .v4-fab-btn { transform: rotate(45deg); background: linear-gradient(135deg, #ef233c, #f77f00); box-shadow: 0 8px 26px rgba(239,35,60,0.42); }
+.v4-fab-menu {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  opacity: 0; pointer-events: none; transform: translateY(12px) scale(.94);
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.v4-fab-wrap.open .v4-fab-menu { opacity: 1; pointer-events: auto; transform: none; }
+.v4-fab-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 14px;
+  border: 1px solid var(--v3-border-strong);
+  background: var(--card); color: var(--text);
+  font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: var(--v3-shadow-hover);
+  transition: all .16s var(--ease);
+}
+.v4-fab-item:hover { background: var(--v3-accent-soft); color: var(--accent); transform: translateX(3px); }
+.v4-fab-backdrop {
+  position: fixed; inset: 0; z-index: 975;
+  background: rgba(0,0,0,0.32); backdrop-filter: blur(2px);
+  display: none;
+}
+.v4-fab-backdrop.open { display: block; }
+
+/* إخفاء الزر العائم في شاشة الدخول */
+body.v4-on-login .v4-fab-wrap,
+body.v4-on-login .v4-fab-backdrop { display: none !important; }
+
+/* ── مودال الاختصارات والمساعدة السريعة ── */
+.v4-help-overlay {
+  position: fixed; inset: 0; z-index: 1150;
+  display: none; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(0,0,0,0.62); backdrop-filter: blur(4px);
+}
+.v4-help-overlay.open { display: flex; }
+.v4-help-box {
+  width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--v3-border-strong);
+  border-radius: 22px; padding: 22px;
+  box-shadow: var(--v3-shadow-hover);
+  animation: uiPop .22s var(--ease);
+}
+.v4-help-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.v4-help-head h3 { font-size: 16px; font-weight: 900; color: var(--accent); margin: 0; }
+.v4-help-close {
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--v3-surface-soft);
+  color: var(--text2); font-size: 16px; cursor: pointer;
+}
+.v4-help-close:hover { color: var(--danger); border-color: var(--danger); }
+.v4-kbd-list { display: grid; gap: 8px; }
+.v4-kbd-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--v3-surface-soft); border: 1px solid var(--border);
+  font-size: 13px; color: var(--text); font-weight: 600;
+}
+.v4-kbd-row kbd {
+  font-family: 'Consolas', monospace; font-size: 11.5px; font-weight: 800;
+  direction: ltr; padding: 3px 9px; border-radius: 8px;
+  background: var(--card2); border: 1px solid var(--v3-border-strong);
+  color: var(--accent); white-space: nowrap;
+}
+.v4-help-tip {
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+  background: var(--v3-accent-soft); border: 1px solid var(--v3-border-strong);
+  font-size: 12.5px; line-height: 1.75; color: var(--text2);
+}
+
+/* ── تمييز أرقام التليفونات القابلة للنسخ ── */
+.v4-copy-phone {
+  cursor: pointer; text-decoration: underline dotted;
+  text-underline-offset: 3px; transition: color .15s;
+}
+.v4-copy-phone:hover { color: var(--accent); }
+
+/* ── طباعة نظيفة ── */
+@media print {
+  .v4-fab-wrap, .v4-fab-backdrop, .v4-scroll-prog,
+  .v4-chip-bar, .v3-preset-bar, .v3-alerts, .fx-quick,
+  .v4-help-overlay { display: none !important; }
+}
+</style>
 </head>
 <body>
 
@@ -1147,7 +1792,10 @@ input[type=date], input[type=month], input[type=time] { color-scheme:dark; }
     </div>
     <div class="form-group">
       <label>🔒 كلمة المرور</label>
-      <input type="password" id="loginPass" placeholder="أدخل كلمة المرور" autocomplete="new-password" onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="v3-pwd-wrap">
+        <input type="password" id="loginPass" placeholder="أدخل كلمة المرور" autocomplete="new-password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button type="button" class="v3-pwd-eye" id="v3PwdEye" onclick="v3TogglePwd()" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button>
+      </div>
     </div>
     <button class="btn-login" onclick="doLogin()">🚀 تسجيل الدخول</button>
     <div class="login-err" id="loginErr">كلمة المرور غلط، حاول تاني</div>
@@ -1234,21 +1882,52 @@ input[type=date], input[type=month], input[type=time] { color-scheme:dark; }
 
     <!-- DASHBOARD -->
     <div class="tab-panel active" id="panel-dash">
-      <div class="filter-bar">
-        <label>🗓️ سنة كاملة:</label>
-        <select id="dashYearFull" onchange="dashApplyYearFull()"><option value="">اختر سنة</option></select>
-        <label>↔️ من شهر:</label>
-        <input type="month" id="dashRangeFrom" onchange="dashRangeChanged()" style="max-width:150px;">
-        <label>إلى شهر:</label>
-        <input type="month" id="dashRangeTo" onchange="dashRangeChanged()" style="max-width:150px;">
-        <button type="button" onclick="dashClearRange()"
-          style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:inherit;font-size:12px;cursor:pointer;">✖ مسح</button>
-        <label>📆 يوم محدد:</label>
-        <input type="date" id="dashDayFilter" onchange="renderDash()" style="max-width:150px;">
-        <button type="button" onclick="document.getElementById('dashDayFilter').value='';renderDash();"
-          style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:inherit;font-size:12px;cursor:pointer;">✖ مسح اليوم</button>
+      <div class="v3-alerts" id="v3Alerts"></div>
+      <div class="v3-preset-bar" id="v3PresetBar">
+        <div class="v3-presets" role="tablist" aria-label="فترات سريعة">
+          <button type="button" class="v3-preset-btn" data-preset="today" onclick="v3ApplyPreset('today')">النهاردة</button>
+          <button type="button" class="v3-preset-btn" data-preset="last7" onclick="v3ApplyPreset('last7')">آخر 7 أيام</button>
+          <button type="button" class="v3-preset-btn" data-preset="month" onclick="v3ApplyPreset('month')">الشهر ده</button>
+          <button type="button" class="v3-preset-btn" data-preset="prevMonth" onclick="v3ApplyPreset('prevMonth')">الشهر اللي فات</button>
+          <button type="button" class="v3-preset-btn" data-preset="year" onclick="v3ApplyPreset('year')">السنة دي</button>
+          <button type="button" class="v3-preset-btn active" data-preset="all" onclick="v3ApplyPreset('all')">الكل</button>
+        </div>
+        <button type="button" class="v3-adv-toggle" id="v3AdvToggle" onclick="v3ToggleAdvFilters()">⚙️ فلترة مخصصة</button>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin:-4px 0 10px 0;">💡 حدد "من شهر" بس → شهر واحد بعينه · حدد "من" و"إلى" مختلفين → نطاق شهور · اختَر سنة كاملة من القائمة → كل شهور السنة دي</div>
+      <div class="v3-adv-filters" id="v3AdvFilters">
+        <div class="filter-bar">
+          <label>🗓️ سنة كاملة:</label>
+          <select id="dashYearFull" onchange="dashApplyYearFull()"><option value="">اختر سنة</option></select>
+          <label>↔️ من شهر:</label>
+          <input type="month" id="dashRangeFrom" onchange="dashRangeChanged()" style="max-width:150px;">
+          <label>إلى شهر:</label>
+          <input type="month" id="dashRangeTo" onchange="dashRangeChanged()" style="max-width:150px;">
+          <button type="button" onclick="v3ClearAllFilters()"
+            style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:inherit;font-size:12px;cursor:pointer;">✖ مسح الكل</button>
+          <label>📆 يوم محدد:</label>
+          <input type="date" id="dashDayFilter" onchange="v3OnManualFilter();renderDash()" style="max-width:150px;">
+          <button type="button" onclick="document.getElementById('dashDayFilter').value='';v3OnManualFilter();renderDash();"
+            style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:inherit;font-size:12px;cursor:pointer;">✖ مسح اليوم</button>
+        </div>
+        <div style="font-size:11px;color:var(--text3);margin:-4px 0 10px 0;">💡 حدد "من شهر" بس → شهر واحد بعينه · حدد "من" و"إلى" مختلفين → نطاق شهور · اختَر سنة كاملة من القائمة → كل شهور السنة دي</div>
+      </div>
+      <div class="v3-kpi-row" id="v3KpiRow"></div>
+      <div class="v3-charts-grid" id="v3ChartsGrid">
+        <div class="v3-chart-card">
+          <div class="v3-chart-head">
+            <h3>📊 حركة الدخل والمصاريف</h3>
+            <small id="v3TrendSubtitle">حسب الفترة المختارة</small>
+          </div>
+          <div class="v3-chart-canvas-wrap" id="v3TrendWrap"><canvas id="v3TrendChart"></canvas></div>
+        </div>
+        <div class="v3-chart-card">
+          <div class="v3-chart-head">
+            <h3>🧩 توزيع الدخل والتكاليف</h3>
+            <small id="v3SplitSubtitle">صافي الربح مقابل المصاريف</small>
+          </div>
+          <div class="v3-chart-canvas-wrap" id="v3SplitWrap"><canvas id="v3SplitChart"></canvas></div>
+        </div>
+      </div>
       <div class="stats-grid" id="statsGrid"></div>
       <!-- قائمة منسدلة: الداخلية -->
       <div style="margin-bottom:10px;">
@@ -3391,7 +4070,7 @@ initFirebase(FB_CONFIG);
 
 // ⚠️ رقم إصدار التطبيق — لازم يتزوّد (آخر رقم) مع كل تعديل في الكود
 // عشان لما ينُشر على GitHub تعرف وقت الفتح إنه اتحدّث فعلاً
-const APP_VERSION = '1.1.7';
+const APP_VERSION = '1.3.0';
 
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const MONTH_ICONS = ['❄️','💐','🌱','🌸','☀️','🌊','🌞','🌻','🍂','🎃','🍁','🎄'];
@@ -17524,6 +18203,862 @@ function toggleLineType(i) {
     try { return _origAdd.apply(this, arguments); }
     finally { setTimeout(() => { _busy = false; }, 1200); }
   };
+})();
+</script>
+<script id="ui-v3-js">
+/* ═══════════════════════════════════════════════════════════
+   UI v3 JS — وضع نهاري/ليلي + لوحة تحكم تفاعلية + رسوم بيانية
+   بدون أي تعديل على منطق الفواتير أو المزامنة أو حماية التكرار
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const THEME_KEY = 'elite_theme';
+  let _v3Preset = 'all';
+  let _v3TrendChart = null;
+  let _v3SplitChart = null;
+
+  /* ── 1. الوضع النهاري / الليلي ── */
+  function getTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; }
+    catch (e) { return 'dark'; }
+  }
+  function applyTheme(theme) {
+    const t = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#0284c7' : '#00b4d8');
+    const btn = document.getElementById('v3ThemeBtn');
+    if (btn) {
+      btn.textContent = t === 'light' ? '🌙' : '☀️';
+      btn.title = t === 'light' ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري';
+      btn.setAttribute('aria-label', btn.title);
+    }
+    const mb = document.getElementById('v3ThemeMenuBtn');
+    if (mb) mb.textContent = t === 'light' ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري';
+    try { if (typeof dashDetailCache !== 'undefined' && dashDetailCache.income) v3RenderCharts(); } catch (e) {}
+  }
+  window.v3ToggleTheme = function () {
+    applyTheme(getTheme() === 'light' ? 'dark' : 'light');
+  };
+  applyTheme(getTheme());
+
+  /* ── 2. إظهار / إخفاء كلمة المرور ── */
+  window.v3TogglePwd = function () {
+    const inp = document.getElementById('loginPass');
+    const eye = document.getElementById('v3PwdEye');
+    if (!inp) return;
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    if (eye) eye.textContent = show ? '🙈' : '👁️';
+    inp.focus();
+  };
+
+  /* ── 3. تقسيم السايدبار لمجموعات واضحة ── */
+  function buildSidebarGroups() {
+    const tabs = document.querySelector('.tabs.desktop-tabs');
+    if (!tabs || tabs.querySelector('.v3-nav-group')) return;
+    const groups = [
+      { before: 'tab-income', label: 'العمليات اليومية' },
+      { before: 'tab-patients', label: 'التقارير والسجلات' },
+      { before: 'tab-prices', label: 'الأسعار والمختبر' },
+      { before: 'tab-settings', label: 'النظام' }
+    ];
+    groups.forEach(g => {
+      const target = document.getElementById(g.before);
+      if (!target) return;
+      const el = document.createElement('div');
+      el.className = 'v3-nav-group';
+      el.textContent = g.label;
+      tabs.insertBefore(el, target);
+    });
+  }
+
+  /* ── 4. زر البحث الواضح + زر الثيم في الهيدر والقائمة ── */
+  function enhanceTopbar() {
+    const tu = document.querySelector('.topbar-user');
+    if (tu) {
+      const oldQs = tu.querySelector('.fx-qs-btn');
+      if (oldQs) oldQs.classList.add('v3-hidden');
+
+      if (!document.getElementById('v3SearchPill')) {
+        const sp = document.createElement('button');
+        sp.type = 'button';
+        sp.id = 'v3SearchPill';
+        sp.className = 'v3-search-pill';
+        sp.title = 'بحث سريع عن تبويب أو مريض (Ctrl+K)';
+        sp.innerHTML = '<span>🔎</span><span class="v3-stxt">بحث سريع…</span><span class="v3-kbd">Ctrl+K</span>';
+        sp.onclick = () => { if (typeof window.fxQSOpen === 'function') window.fxQSOpen(); };
+        tu.insertBefore(sp, tu.firstChild);
+      }
+
+      if (!document.getElementById('v3ThemeBtn')) {
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.id = 'v3ThemeBtn';
+        tb.className = 'v3-theme-btn';
+        tb.onclick = window.v3ToggleTheme;
+        const badge = tu.querySelector('.user-badge');
+        tu.insertBefore(tb, badge || tu.firstChild);
+      }
+    }
+
+    const mm = document.getElementById('mobileMenu');
+    if (mm && !document.getElementById('v3ThemeMenuBtn')) {
+      const hr = mm.querySelector('div[style*="border-top"]');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'v3ThemeMenuBtn';
+      b.className = 'mmenu-btn';
+      b.onclick = () => { window.v3ToggleTheme(); };
+      mm.insertBefore(b, hr || null);
+    }
+    applyTheme(getTheme());
+  }
+
+  /* ── 5. تحسين كروت الإجراءات السريعة على لوحة التحكم ── */
+  const V3_QA_META = {
+    income:   { icon: '💰', title: 'دخل جديد',     sub: 'تسجيل فاتورة · Alt+N' },
+    expense:  { icon: '💸', title: 'مصروف جديد',   sub: 'درج أو خارج · Alt+M' },
+    patients: { icon: '🧑‍⚕️', title: 'المرضى',       sub: 'تقرير وبحث سريع' },
+    prices:   { icon: '🧮', title: 'حساب فاتورة',   sub: 'مقارنة وأسعار المعامل' },
+    formulas: { icon: '📐', title: 'قوانين المعمل', sub: 'حاسبات طبية جاهزة' },
+    sync:     { icon: '🔄', title: 'مزامنة الآن',  sub: 'تحديث البيانات فوراً' }
+  };
+  function upgradeQuickActions() {
+    const q = document.getElementById('fxQuick');
+    if (!q || q.dataset.v3 === '1') return;
+    q.dataset.v3 = '1';
+    q.querySelectorAll('button[data-go]').forEach(btn => {
+      const meta = V3_QA_META[btn.dataset.go];
+      if (!meta) return;
+      btn.innerHTML =
+        `<span class="v3-qa-ico">${meta.icon}</span>` +
+        `<span class="v3-qa-txt"><b>${meta.title}</b><small>${meta.sub}</small></span>`;
+    });
+  }
+
+  /* ── 6. فلاتر الفترة السريعة (Presets) على لوحة التحكم ── */
+  function fmtDateISO(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function fmtMonthISO(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+  function syncPresetButtons(active) {
+    document.querySelectorAll('.v3-preset-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.preset === active);
+    });
+  }
+
+  window.v3ToggleAdvFilters = function (force) {
+    const box = document.getElementById('v3AdvFilters');
+    const btn = document.getElementById('v3AdvToggle');
+    if (!box || !btn) return;
+    const open = typeof force === 'boolean' ? force : !box.classList.contains('open');
+    box.classList.toggle('open', open);
+    btn.classList.toggle('open', open);
+    btn.textContent = open ? '▲ إخفاء الفلترة المخصصة' : '⚙️ فلترة مخصصة';
+  };
+
+  window.v3OnManualFilter = function () {
+    _v3Preset = 'custom';
+    syncPresetButtons('');
+  };
+
+  window.v3ClearAllFilters = function () {
+    window.v3ApplyPreset('all');
+  };
+
+  window.v3ApplyPreset = function (preset) {
+    _v3Preset = preset || 'all';
+    const yf = document.getElementById('dashYearFull');
+    const rf = document.getElementById('dashRangeFrom');
+    const rt = document.getElementById('dashRangeTo');
+    const df = document.getElementById('dashDayFilter');
+    if (yf) yf.value = '';
+    if (rf) rf.value = '';
+    if (rt) rt.value = '';
+    if (df) df.value = '';
+
+    const now = new Date();
+    if (preset === 'today') {
+      if (df) df.value = fmtDateISO(now);
+    } else if (preset === 'month') {
+      const ym = fmtMonthISO(now);
+      if (rf) rf.value = ym;
+      if (rt) rt.value = ym;
+    } else if (preset === 'prevMonth') {
+      const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const ym = fmtMonthISO(pm);
+      if (rf) rf.value = ym;
+      if (rt) rt.value = ym;
+    } else if (preset === 'year') {
+      const y = String(now.getFullYear());
+      if (yf) yf.value = y;
+      if (rf) rf.value = y + '-01';
+      if (rt) rt.value = y + '-12';
+    }
+    syncPresetButtons(_v3Preset);
+    if (typeof renderDash === 'function') renderDash();
+  };
+
+  /* ── 7. حسابات الدخل والمصاريف والرسوم البيانية التفاعلية ── */
+  function entryGross(e, groupDueMap) {
+    if (e.lines && e.lines.length) {
+      return e.lines.reduce((ls, l) => ls + (l.total !== undefined ? l.total : (l.amount || 0)), 0);
+    }
+    const base = e.finalAmount !== undefined ? e.finalAmount : (e.total !== undefined ? e.total : (e.amount || 0));
+    const due = (typeof getEntryDue === 'function') ? getEntryDue(e, groupDueMap) : (e.dueAmount || 0);
+    return base - due;
+  }
+  function entryExtCost(e) {
+    if (e.lines && e.lines.length) {
+      return e.lines.filter(l => l.isExternal).reduce((ls, l) => ls + (l.extCost || 0), 0);
+    }
+    return e.isExternal ? (e.extCost || 0) : 0;
+  }
+
+  function v3RenderAlertsAndKPIs(income, expense) {
+    const kpiRow = document.getElementById('v3KpiRow');
+    const alertsEl = document.getElementById('v3Alerts');
+    if (!kpiRow && !alertsEl) return;
+
+    const groupDueMap = (typeof buildGroupDueMap === 'function') ? buildGroupDueMap() : {};
+    const gross = income.reduce((s, e) => s + entryGross(e, groupDueMap), 0);
+    const extCost = income.reduce((s, e) => s + entryExtCost(e), 0);
+    const drawerExp = expense.filter(e => !e.autoFromIncome && e.fromDrawer !== false).reduce((s, e) => s + (e.amount || 0), 0);
+    const outExp = expense.filter(e => !e.autoFromIncome && e.fromDrawer === false).reduce((s, e) => s + (e.amount || 0), 0);
+    const totalExp = extCost + drawerExp + outExp;
+    const netAll = gross - totalExp;
+    const margin = gross > 0 ? Math.round((netAll / gross) * 100) : 0;
+
+    const tests = income.reduce((s, e) => s + (e.lines && e.lines.length ? e.lines.length : (e.count || 1)), 0);
+    const intTests = income.reduce((s, e) => s + ((e.lines && e.lines.length) ? e.lines.filter(l => !l.isExternal).length : (e.isExternal ? 0 : (e.count || 1))), 0);
+    const extTests = tests - intTests;
+    const avgTicket = income.length ? Math.round(gross / income.length) : 0;
+
+    const dueEntries = (state.entries || []).filter(e => e.type === 'income' && (e.dueAmount || 0) > 0.001);
+    const dueTotal = dueEntries.reduce((s, e) => s + (e.dueAmount || 0), 0);
+    const fmt = n => (typeof fmtNum === 'function') ? fmtNum(Math.round(n)) : Math.round(n).toLocaleString('en-US');
+
+    if (kpiRow) {
+      kpiRow.innerHTML = `
+        <div class="v3-kpi k-green">
+          <div class="v3-kpi-top">
+            <span class="v3-kpi-lbl">💰 إجمالي الدخل المحصّل</span>
+            <span class="v3-kpi-pill pos">${income.length} قيد</span>
+          </div>
+          <div class="v3-kpi-val">${fmt(gross)}</div>
+          <div class="v3-kpi-sub">متوسط القيد: ${fmt(avgTicket)} ج</div>
+        </div>
+        <div class="v3-kpi ${netAll >= 0 ? 'k-blue' : 'k-red'}">
+          <div class="v3-kpi-top">
+            <span class="v3-kpi-lbl">📈 صافي الربح الكلي</span>
+            <span class="v3-kpi-pill ${netAll >= 0 ? 'pos' : 'neg'}">${margin}% هامش</span>
+          </div>
+          <div class="v3-kpi-val" style="color:${netAll >= 0 ? 'var(--success)' : 'var(--danger)'}">${fmt(netAll)}</div>
+          <div class="v3-kpi-sub">إجمالي المصاريف: ${fmt(totalExp)} ج</div>
+        </div>
+        <div class="v3-kpi k-amber">
+          <div class="v3-kpi-top">
+            <span class="v3-kpi-lbl">🧪 عدد التحاليل</span>
+            <span class="v3-kpi-pill">${extTests > 0 ? Math.round((extTests / Math.max(1, tests)) * 100) + '% خارجي' : 'داخلي بالكامل'}</span>
+          </div>
+          <div class="v3-kpi-val">${tests}</div>
+          <div class="v3-kpi-sub">🏠 ${intTests} داخلي · 🔬 ${extTests} خارجي</div>
+        </div>
+        <div class="v3-kpi k-red" style="cursor:pointer;" onclick="if(typeof toggleDashDetail==='function'){const d=document.getElementById('dashDetail_due');if(d){toggleDashDetail('due');d.scrollIntoView({behavior:'smooth',block:'center'});}}">
+          <div class="v3-kpi-top">
+            <span class="v3-kpi-lbl">🧾 متبقي على المرضى</span>
+            <span class="v3-kpi-pill ${dueEntries.length ? 'neg' : 'pos'}">${dueEntries.length ? dueEntries.length + ' فاتورة' : 'خالص'}</span>
+          </div>
+          <div class="v3-kpi-val" style="color:${dueTotal > 0 ? 'var(--danger)' : 'var(--success)'}">${fmt(dueTotal)}</div>
+          <div class="v3-kpi-sub">${dueTotal > 0 ? 'اضغط لعرض التفاصيل ↓' : 'مفيش مبالغ متبقية 🎉'}</div>
+        </div>
+      `;
+    }
+
+    if (alertsEl) {
+      const chips = [];
+      if (dueTotal > 0) {
+        chips.push(`<button type="button" class="v3-alert-chip danger" onclick="const d=document.getElementById('dashDetail_due');if(d&&typeof toggleDashDetail==='function'){if(!d.classList.contains('open'))toggleDashDetail('due');d.scrollIntoView({behavior:'smooth',block:'center'});}">🧾 يوجد <b>${fmt(dueTotal)} ج</b> متبقي على <b>${dueEntries.length}</b> فاتورة — اضغط للمتابعة</button>`);
+      }
+      const rgCount = parseInt((document.querySelector('.rg-badge')?.textContent || '0').trim(), 10) || 0;
+      if (rgCount > 0) {
+        chips.push(`<button type="button" class="v3-alert-chip warn" onclick="if(typeof switchTab==='function')switchTab('expiry')">⏳ تنبيه صلاحية: <b>${rgCount}</b> محلول منتهي أو قريب الانتهاء</button>`);
+      }
+      alertsEl.innerHTML = chips.join('');
+    }
+  }
+
+  function v3RenderCharts() {
+    const trendWrap = document.getElementById('v3TrendWrap');
+    const splitWrap = document.getElementById('v3SplitWrap');
+    if (!trendWrap || !splitWrap) return;
+    if (typeof Chart === 'undefined' || typeof dashDetailCache === 'undefined') return;
+
+    const income = dashDetailCache.income || [];
+    const expense = dashDetailCache.expense || [];
+    const isLight = getTheme() === 'light';
+    const tickColor = isLight ? '#475569' : '#8ab4d0';
+    const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(138,180,208,0.12)';
+    const groupDueMap = (typeof buildGroupDueMap === 'function') ? buildGroupDueMap() : {};
+
+    // تجميع حسب اليوم أو الشهر تلقائياً
+    const dates = [...new Set([...income, ...expense].map(e => (e.date || '').slice(0, 10)).filter(Boolean))].sort();
+    const byMonth = dates.length > 35;
+    const trendSub = document.getElementById('v3TrendSubtitle');
+    if (trendSub) trendSub.textContent = byMonth ? 'تجميع شهري' : (dates.length ? `${dates.length} يوم` : 'لا توجد بيانات');
+
+    const bucket = {};
+    income.forEach(e => {
+      const k = (e.date || '').slice(0, byMonth ? 7 : 10);
+      if (!k) return;
+      const b = bucket[k] || (bucket[k] = { inc: 0, exp: 0 });
+      b.inc += entryGross(e, groupDueMap);
+      b.exp += entryExtCost(e);
+    });
+    expense.forEach(e => {
+      if (e.autoFromIncome) return;
+      const k = (e.date || '').slice(0, byMonth ? 7 : 10);
+      if (!k) return;
+      const b = bucket[k] || (bucket[k] = { inc: 0, exp: 0 });
+      b.exp += (e.amount || 0);
+    });
+
+    const keys = Object.keys(bucket).sort().slice(byMonth ? -12 : -21);
+
+    if (_v3TrendChart) { _v3TrendChart.destroy(); _v3TrendChart = null; }
+    if (!keys.length) {
+      trendWrap.innerHTML = '<div class="v3-chart-empty">مفيش حركة مالية في الفترة دي لعرض الرسم البياني</div>';
+    } else {
+      trendWrap.innerHTML = '<canvas id="v3TrendChart"></canvas>';
+      const ctx = document.getElementById('v3TrendChart').getContext('2d');
+      const labels = keys.map(k => byMonth ? k.slice(2) : k.slice(5));
+      _v3TrendChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'الدخل المحصّل',
+              data: keys.map(k => Math.round(bucket[k].inc)),
+              backgroundColor: isLight ? 'rgba(5,150,105,0.78)' : 'rgba(6,214,160,0.78)',
+              borderRadius: 6,
+              maxBarThickness: 28
+            },
+            {
+              label: 'إجمالي المصاريف',
+              data: keys.map(k => Math.round(bucket[k].exp)),
+              backgroundColor: isLight ? 'rgba(220,38,38,0.68)' : 'rgba(239,35,60,0.68)',
+              borderRadius: 6,
+              maxBarThickness: 28
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: tickColor, font: { family: 'Cairo', size: 12, weight: 'bold' }, boxWidth: 12, usePointStyle: true }
+            },
+            tooltip: {
+              rtl: true,
+              titleFont: { family: 'Cairo', weight: 'bold' },
+              bodyFont: { family: 'Cairo' },
+              callbacks: {
+                label: c => ` ${c.dataset.label}: ${Number(c.parsed.y || 0).toLocaleString('en-US')} ج`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: tickColor, font: { family: 'Cairo', size: 11 } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: tickColor, font: { family: 'Cairo', size: 11 }, callback: v => v >= 1000 ? (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + 'k' : v }
+            }
+          }
+        }
+      });
+    }
+
+    // رسم التوزيع (صافي الربح مقابل أنواع التكاليف)
+    const gross = income.reduce((s, e) => s + entryGross(e, groupDueMap), 0);
+    const extCost = income.reduce((s, e) => s + entryExtCost(e), 0);
+    const drawerExp = expense.filter(e => !e.autoFromIncome && e.fromDrawer !== false).reduce((s, e) => s + (e.amount || 0), 0);
+    const outExp = expense.filter(e => !e.autoFromIncome && e.fromDrawer === false).reduce((s, e) => s + (e.amount || 0), 0);
+    const netPos = Math.max(0, gross - extCost - drawerExp - outExp);
+
+    if (_v3SplitChart) { _v3SplitChart.destroy(); _v3SplitChart = null; }
+    if (netPos + extCost + drawerExp + outExp <= 0) {
+      splitWrap.innerHTML = '<div class="v3-chart-empty">لا توجد قيم للتوزيع في هذه الفترة</div>';
+    } else {
+      splitWrap.innerHTML = '<canvas id="v3SplitChart"></canvas>';
+      const ctx2 = document.getElementById('v3SplitChart').getContext('2d');
+      _v3SplitChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['صافي الربح', 'تكلفة الخارجي', 'مصاريف الدرج', 'خارج الدرج'],
+          datasets: [{
+            data: [Math.round(netPos), Math.round(extCost), Math.round(drawerExp), Math.round(outExp)],
+            backgroundColor: [
+              isLight ? '#059669' : '#06d6a0',
+              isLight ? '#dc2626' : '#ef233c',
+              isLight ? '#d97706' : '#f77f00',
+              isLight ? '#7c3aed' : '#a29bfe'
+            ],
+            borderWidth: 2,
+            borderColor: isLight ? '#ffffff' : '#0d1f35',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: tickColor, font: { family: 'Cairo', size: 11.5, weight: 'bold' }, boxWidth: 11, padding: 10, usePointStyle: true }
+            },
+            tooltip: {
+              rtl: true,
+              bodyFont: { family: 'Cairo', weight: 'bold' },
+              callbacks: {
+                label: c => ` ${c.label}: ${Number(c.parsed || 0).toLocaleString('en-US')} ج`
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  /* ── 8. ربط renderDash و dashApplyYearFull و dashRangeChanged ── */
+  if (typeof renderDash === 'function') {
+    const _origRenderDash = renderDash;
+    renderDash = function () {
+      let r;
+      if (_v3Preset === 'last7' && typeof filterEntries === 'function') {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+        const startStr = fmtDateISO(start);
+        const endStr = fmtDateISO(now);
+        const _origFE = filterEntries;
+        filterEntries = function (entries, mf, yf, tf, uf) {
+          return entries.filter(e => {
+            const d = (e.date || '').slice(0, 10);
+            if (!d || d < startStr || d > endStr) return false;
+            if (tf && tf !== 'all' && e.type !== tf) return false;
+            if (uf && uf !== 'all' && e.user !== uf) return false;
+            return true;
+          });
+        };
+        try { r = _origRenderDash.apply(this, arguments); }
+        finally { filterEntries = _origFE; }
+      } else {
+        r = _origRenderDash.apply(this, arguments);
+      }
+      try {
+        upgradeQuickActions();
+        const inc = (typeof dashDetailCache !== 'undefined' && dashDetailCache.income) ? dashDetailCache.income : [];
+        const exp = (typeof dashDetailCache !== 'undefined' && dashDetailCache.expense) ? dashDetailCache.expense : [];
+        v3RenderAlertsAndKPIs(inc, exp);
+        v3RenderCharts();
+      } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof dashApplyYearFull === 'function') {
+    const _origYF = dashApplyYearFull;
+    dashApplyYearFull = function () { window.v3OnManualFilter(); return _origYF.apply(this, arguments); };
+  }
+  if (typeof dashRangeChanged === 'function') {
+    const _origRC = dashRangeChanged;
+    dashRangeChanged = function () { window.v3OnManualFilter(); return _origRC.apply(this, arguments); };
+  }
+
+  /* ── 9. تهيئة عامة عند جاهزية الصفحة ── */
+  function v3Init() {
+    buildSidebarGroups();
+    enhanceTopbar();
+    upgradeQuickActions();
+    setTimeout(() => { upgradeQuickActions(); try { if (typeof dashDetailCache !== 'undefined' && dashDetailCache.income) { v3RenderAlertsAndKPIs(dashDetailCache.income, dashDetailCache.expense || []); v3RenderCharts(); } } catch (e) {} }, 600);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v3Init);
+  else v3Init();
+})();
+</script>
+<script id="ui-v4-js">
+/* ═══════════════════════════════════════════════════════════
+   UI v4 JS — أقصى سهولة وتفاعل في الاستخدام اليومي
+   لا يغيّر منطق الفواتير أو المزامنة أو حماية التكرار
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const say = (m, t) => { if (typeof toast === 'function') toast(m, t || 'info'); };
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  /* ── 1. شريط تقدم التمرير العلوي ── */
+  function initScrollProgress() {
+    if (document.getElementById('v4ScrollProg')) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'v4ScrollProg';
+    wrap.className = 'v4-scroll-prog';
+    wrap.innerHTML = '<div class="v4-scroll-prog-bar" id="v4ScrollProgBar"></div>';
+    document.body.appendChild(wrap);
+    const bar = document.getElementById('v4ScrollProgBar');
+    const update = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 10 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  /* ── 2. إخفاء/إظهار العناصر العائمة حسب حالة تسجيل الدخول ── */
+  function syncLoginBodyClass() {
+    const app = document.getElementById('appScreen');
+    const onLogin = !app || getComputedStyle(app).display === 'none';
+    document.body.classList.toggle('v4-on-login', onLogin);
+  }
+
+  /* ── 3. شرائح المرضى الأخيرين في نموذج الدخل ── */
+  function buildRecentPatientsBar() {
+    const wrap = document.getElementById('incPatientPhoneWrap');
+    const formCard = document.querySelector('#panel-income .form-card');
+    if (!formCard) return;
+
+    // شريط الحالة العلوي في نموذج الدخل
+    const title = formCard.querySelector('.sec-title');
+    if (title && !title.parentElement.classList.contains('v4-inc-head-bar')) {
+      const headBar = document.createElement('div');
+      headBar.className = 'v4-inc-head-bar';
+      title.parentNode.insertBefore(headBar, title);
+      headBar.appendChild(title);
+      const st = document.createElement('div');
+      st.id = 'v4IncStatus';
+      st.className = 'v4-inc-status';
+      st.innerHTML = '<span>جاهز للتسجيل</span> <span class="v4-inc-kbd">Ctrl+Enter للحفظ</span>';
+      headBar.appendChild(st);
+    }
+
+    // شرائح آخر المرضى المسجلين
+    let bar = document.getElementById('v4RecentPats');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'v4RecentPats';
+      bar.className = 'v4-chip-bar';
+      const anchor = document.getElementById('incOptToggle')?.parentElement || wrap?.parentElement;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+    }
+    if (typeof state === 'undefined' || !Array.isArray(state.entries)) { bar.innerHTML = ''; return; }
+    const seen = new Set();
+    const rec = [];
+    for (let i = state.entries.length - 1; i >= 0 && rec.length < 6; i--) {
+      const e = state.entries[i];
+      if (!e || e.type !== 'income' || e.incomeType || !e.patient) continue;
+      const name = String(e.patient).trim();
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      rec.push({ name, phone: e.phone || '' });
+    }
+    bar.innerHTML =
+      (rec.length ? '<span class="v4-chip-lbl">🕒 آخر المرضى:</span>' + rec.map((p, idx) =>
+        `<button type="button" class="v4-chip pat" data-pidx="${idx}" title="${esc(p.phone || 'اضغط لاختيار المريض')}">${esc(p.name)}</button>`
+      ).join('') : '') +
+      '<button type="button" class="v4-chip reset-btn" id="v4IncClearBtn" title="مسح الحقول والبدء من جديد">🧹 مسح النموذج</button>';
+
+    bar.querySelectorAll('.v4-chip.pat').forEach(btn => {
+      btn.onclick = () => {
+        const p = rec[+btn.dataset.pidx];
+        if (!p) return;
+        const ni = document.getElementById('incPatient');
+        const pi = document.getElementById('incPhone');
+        if (ni) ni.value = p.name;
+        if (pi && p.phone) pi.value = p.phone;
+        const qa = document.getElementById('qaSearch');
+        if (qa) qa.focus();
+        say('👤 تم اختيار: ' + p.name, 'success');
+      };
+    });
+    const clr = document.getElementById('v4IncClearBtn');
+    if (clr) clr.onclick = () => {
+      ['incPatient', 'incPhone', 'incDoctor', 'incNote', 'qaSearch', 'incQuickAmount'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      if (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) {
+        incTestLines.length = 0;
+        if (typeof incInvPct !== 'undefined') incInvPct = 0;
+        if (typeof renderIncLines === 'function') renderIncLines();
+      }
+      updateIncStatus();
+      say('🧹 تم تجهيز نموذج جديد', 'info');
+      document.getElementById('incPatient')?.focus();
+    };
+  }
+
+  function updateIncStatus() {
+    const el = document.getElementById('v4IncStatus');
+    if (!el) return;
+    const lines = (typeof incTestLines !== 'undefined' && Array.isArray(incTestLines)) ? incTestLines : [];
+    if (!lines.length) {
+      el.innerHTML = '<span>جاهز للتسجيل</span> <span class="v4-inc-kbd">Ctrl+Enter للحفظ</span>';
+      return;
+    }
+    const total = lines.reduce((s, l) => s + (l.after !== undefined ? l.after : (l.price || 0)), 0);
+    const fmt = n => (typeof fmtNum === 'function') ? fmtNum(Math.round(n * 100) / 100) : Math.round(n);
+    el.innerHTML = `<span><b>${lines.length}</b> تحليل · المطلوب <b>${fmt(total)} ج</b></span> <span class="v4-inc-kbd">Ctrl+Enter للحفظ</span>`;
+  }
+
+  /* ── 4. شرائح سريعة للمصروفات والمبالغ ── */
+  const EXP_PRESETS = [
+    { icon: '☕', label: 'ضيافة', cat: 'أخرى', desc: 'ضيافة ومشروبات', src: 'drawer' },
+    { icon: '🧴', label: 'كحول وجوانتي', cat: 'مستلزمات طبية', desc: 'كحول وجوانتيات', src: 'drawer' },
+    { icon: '📦', label: 'سرنجات ومستلزمات', cat: 'مستلزمات طبية', desc: 'سرنجات ومستلزمات سحب', src: 'drawer' },
+    { icon: '⚡', label: 'كهرباء ومياه', cat: 'كهرباء وماء', desc: 'فاتورة كهرباء / مياه', src: 'drawer' },
+    { icon: '🧹', label: 'نظافة', cat: 'أخرى', desc: 'أدوات ونظافة المعمل', src: 'drawer' },
+    { icon: '🚚', label: 'مواصلات', cat: 'مواصلات', desc: 'مواصلات وشحن عينات', src: 'drawer' },
+    { icon: '🔧', label: 'صيانة', cat: 'صيانة', desc: 'صيانة أجهزة المعمل', src: 'drawer' },
+    { icon: '🏠', label: 'إيجار', cat: 'إيجار', desc: 'إيجار المعمل', src: 'external_source' }
+  ];
+  function buildExpensePresets() {
+    const panel = document.getElementById('panel-expense');
+    const formCard = panel?.querySelector('.form-card');
+    if (!formCard) return;
+
+    if (!document.getElementById('v4ExpPresets')) {
+      const bar = document.createElement('div');
+      bar.id = 'v4ExpPresets';
+      bar.className = 'v4-chip-bar';
+      bar.innerHTML = '<span class="v4-chip-lbl">⚡ تسجيل سريع:</span>' + EXP_PRESETS.map((p, i) =>
+        `<button type="button" class="v4-chip exp" data-ei="${i}">${p.icon} ${p.label}</button>`
+      ).join('');
+      const row = formCard.querySelector('.form-row');
+      if (row) formCard.insertBefore(bar, row);
+      bar.querySelectorAll('.v4-chip.exp').forEach(btn => {
+        btn.onclick = () => {
+          const p = EXP_PRESETS[+btn.dataset.ei];
+          if (!p) return;
+          const catEl = document.getElementById('expCategory');
+          if (catEl) {
+            catEl.value = p.cat;
+            if (typeof onExpCategoryChange === 'function') onExpCategoryChange();
+          }
+          const descEl = document.getElementById('expDesc');
+          if (descEl) descEl.value = p.desc;
+          if (typeof setExpSource === 'function') setExpSource(p.src);
+          const amtEl = document.getElementById('expAmount');
+          if (amtEl) { amtEl.focus(); amtEl.select(); }
+          say(`${p.icon} اكتب المبلغ واضغط Ctrl+Enter للحفظ`, 'info');
+        };
+      });
+    }
+
+    const amtField = document.getElementById('expAmountField');
+    if (amtField && !document.getElementById('v4AmtChips')) {
+      const ab = document.createElement('div');
+      ab.id = 'v4AmtChips';
+      ab.className = 'v4-chip-bar compact';
+      ab.innerHTML =
+        [50, 100, 200, 500, 1000].map(n => `<button type="button" class="v4-chip amt" data-add="${n}">+${n}</button>`).join('') +
+        '<button type="button" class="v4-chip amt clear" data-add="0">مسح</button>';
+      amtField.appendChild(ab);
+      ab.querySelectorAll('button').forEach(b => {
+        b.onclick = () => {
+          const inp = document.getElementById('expAmount');
+          if (!inp) return;
+          const add = +b.dataset.add;
+          if (add === 0) inp.value = '';
+          else inp.value = (parseFloat(inp.value) || 0) + add;
+          inp.focus();
+        };
+      });
+    }
+  }
+
+  /* ── 5. الزر العائم السريع (Speed-Dial FAB) ── */
+  function buildFab() {
+    if (document.getElementById('v4FabWrap')) return;
+    const back = document.createElement('div');
+    back.id = 'v4FabBackdrop';
+    back.className = 'v4-fab-backdrop';
+    document.body.appendChild(back);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'v4FabWrap';
+    wrap.className = 'v4-fab-wrap';
+    wrap.innerHTML = `
+      <div class="v4-fab-menu" id="v4FabMenu">
+        <button type="button" class="v4-fab-item" data-act="income">💰 دخل جديد</button>
+        <button type="button" class="v4-fab-item" data-act="expense">💸 مصروف جديد</button>
+        <button type="button" class="v4-fab-item" data-act="prices">🧮 حساب فاتورة</button>
+        <button type="button" class="v4-fab-item" data-act="search">🔎 بحث سريع</button>
+        <button type="button" class="v4-fab-item" data-act="theme">☀️ / 🌙 تبديل المظهر</button>
+        <button type="button" class="v4-fab-item" data-act="help">⌨️ اختصارات ونصائح</button>
+      </div>
+      <button type="button" class="v4-fab-btn" id="v4FabBtn" title="إجراءات سريعة" aria-label="إجراءات سريعة">+</button>
+    `;
+    document.body.appendChild(wrap);
+
+    const close = () => { wrap.classList.remove('open'); back.classList.remove('open'); };
+    const toggle = () => {
+      const open = wrap.classList.toggle('open');
+      back.classList.toggle('open', open);
+    };
+    document.getElementById('v4FabBtn').onclick = toggle;
+    back.onclick = close;
+    wrap.querySelectorAll('.v4-fab-item').forEach(btn => {
+      btn.onclick = () => {
+        close();
+        const a = btn.dataset.act;
+        if (a === 'income' || a === 'expense' || a === 'prices') {
+          if (typeof switchTab === 'function') switchTab(a);
+          if (a === 'income') setTimeout(() => document.getElementById('incPatient')?.focus(), 100);
+          if (a === 'expense') setTimeout(() => document.getElementById('expAmount')?.focus(), 100);
+        } else if (a === 'search') {
+          if (typeof window.fxQSOpen === 'function') window.fxQSOpen();
+        } else if (a === 'theme') {
+          if (typeof window.v3ToggleTheme === 'function') window.v3ToggleTheme();
+        } else if (a === 'help') {
+          window.v4OpenHelp();
+        }
+      };
+    });
+  }
+
+  /* ── 6. نافذة الاختصارات والنصائح السريعة ── */
+  function buildHelpModal() {
+    if (document.getElementById('v4HelpOverlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'v4HelpOverlay';
+    ov.className = 'v4-help-overlay';
+    ov.innerHTML = `
+      <div class="v4-help-box" role="dialog" aria-modal="true" aria-label="اختصارات سريعة">
+        <div class="v4-help-head">
+          <h3>⌨️ اختصارات سريعة لتسريع الشغل</h3>
+          <button type="button" class="v4-help-close" id="v4HelpClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="v4-kbd-list">
+          <div class="v4-kbd-row"><span>🔎 البحث السريع عن تبويب أو مريض</span><kbd>Ctrl + K</kbd></div>
+          <div class="v4-kbd-row"><span>💰 فتح تسجيل دخل جديد</span><kbd>Alt + N</kbd></div>
+          <div class="v4-kbd-row"><span>💸 فتح تسجيل مصروف جديد</span><kbd>Alt + M</kbd></div>
+          <div class="v4-kbd-row"><span>✅ حفظ الدخل أو المصروف فوراً</span><kbd>Ctrl + Enter</kbd></div>
+          <div class="v4-kbd-row"><span>🔍 التركيز على مربع البحث في الصفحة</span><kbd>/</kbd></div>
+          <div class="v4-kbd-row"><span>✕ إغلاق أي نافذة مفتوحة</span><kbd>Esc</kbd></div>
+          <div class="v4-kbd-row"><span>⌨️ فتح هذه القائمة في أي وقت</span><kbd>?</kbd></div>
+        </div>
+        <div class="v4-help-tip">
+          💡 <b>نصائح ذكية:</b><br>
+          • استخدم <b>الوضع النهاري ☀️</b> في إضاءة المعمل القوية.<br>
+          • في شاشة الدخل تقدر تختار من <b>آخر المرضى</b> بضغطة واحدة.<br>
+          • في شاشة المصروفات استخدم <b>أزرار التسجيل السريع</b> وشرائح المبالغ (+50 / +100).<br>
+          • اضغط على أي رقم تليفون لنسخه فوراً.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+    const close = () => ov.classList.remove('open');
+    window.v4OpenHelp = () => ov.classList.add('open');
+    document.getElementById('v4HelpClose').onclick = close;
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+
+    // زر الاختصارات في قائمة الموبايل
+    const mm = document.getElementById('mobileMenu');
+    if (mm && !document.getElementById('v4HelpMenuBtn')) {
+      const hr = mm.querySelector('div[style*="border-top"]');
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'v4HelpMenuBtn'; b.className = 'mmenu-btn';
+      b.textContent = '⌨️ اختصارات ونصائح';
+      b.onclick = () => { if (typeof closeMobileMenu === 'function') closeMobileMenu(); window.v4OpenHelp(); };
+      mm.insertBefore(b, hr || null);
+    }
+  }
+
+  /* ── 7. اختصارات Ctrl+Enter للحفظ و ? للمساعدة و Esc للـ FAB ── */
+  document.addEventListener('keydown', e => {
+    const app = document.getElementById('appScreen');
+    if (!app || getComputedStyle(app).display === 'none') return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || (e.target || {}).isContentEditable;
+
+    if (e.key === 'Escape') {
+      document.getElementById('v4HelpOverlay')?.classList.remove('open');
+      document.getElementById('v4FabWrap')?.classList.remove('open');
+      document.getElementById('v4FabBackdrop')?.classList.remove('open');
+    } else if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      window.v4OpenHelp && window.v4OpenHelp();
+    } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      if (document.getElementById('panel-income')?.classList.contains('active')) {
+        e.preventDefault();
+        if (typeof addEntry === 'function') addEntry('income');
+      } else if (document.getElementById('panel-expense')?.classList.contains('active')) {
+        e.preventDefault();
+        if (typeof addEntry === 'function') addEntry('expense');
+      }
+    }
+  });
+
+  /* ── 8. ربط التحديثات التلقائية ── */
+  if (typeof renderIncLines === 'function') {
+    const _origRIL = renderIncLines;
+    renderIncLines = function () {
+      const r = _origRIL.apply(this, arguments);
+      try { updateIncStatus(); } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof switchTab === 'function') {
+    const _origST = switchTab;
+    switchTab = function (id) {
+      const r = _origST.apply(this, arguments);
+      try {
+        syncLoginBodyClass();
+        if (id === 'income') { buildRecentPatientsBar(); updateIncStatus(); }
+        if (id === 'expense') buildExpensePresets();
+      } catch (e) {}
+      return r;
+    };
+  }
+  if (typeof addEntry === 'function') {
+    const _origAE = addEntry;
+    addEntry = function (type) {
+      const r = _origAE.apply(this, arguments);
+      if (type === 'income') {
+        setTimeout(() => { try { buildRecentPatientsBar(); updateIncStatus(); } catch (e) {} }, 100);
+      }
+      return r;
+    };
+  }
+
+  /* ── 9. تهيئة عامة ── */
+  function v4Init() {
+    initScrollProgress();
+    buildFab();
+    buildHelpModal();
+    buildRecentPatientsBar();
+    buildExpensePresets();
+    updateIncStatus();
+    syncLoginBodyClass();
+    const app = document.getElementById('appScreen');
+    if (app && window.MutationObserver) {
+      new MutationObserver(syncLoginBodyClass).observe(app, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v4Init);
+  else v4Init();
 })();
 </script>
 </body>
