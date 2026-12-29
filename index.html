@@ -1772,6 +1772,78 @@ body.v4-on-login .v4-fab-backdrop { display: none !important; }
   .v4-chip-bar, .v3-preset-bar, .v3-alerts, .fx-quick,
   .v4-help-overlay { display: none !important; }
 }
+/* ── زر "🔬 خارجي" بجانب التحليل في البحث السريع + نافذة الإضافة كخارجي ── */
+.qa-item-actions {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+}
+.qa-ext-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 5px 10px; border-radius: 999px;
+  border: 1px solid rgba(239,35,60,0.42);
+  background: rgba(239,35,60,0.10);
+  color: #ff6b7a;
+  font-family: 'Cairo', sans-serif; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+  transition: all .15s var(--ease);
+}
+.qa-ext-btn:hover, .qa-ext-btn:active {
+  background: rgba(239,35,60,0.22);
+  border-color: var(--danger);
+  transform: scale(1.03);
+}
+html[data-theme="light"] .qa-ext-btn {
+  color: #dc2626;
+  background: rgba(220,38,38,0.08);
+  border-color: rgba(220,38,38,0.38);
+}
+.ce-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  display: none; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0,0,0,0.62); backdrop-filter: blur(4px);
+}
+.ce-overlay.open { display: flex; }
+@media (max-width: 600px) {
+  .ce-overlay { align-items: flex-end; padding: 0; }
+  .ce-box { border-radius: 22px 22px 0 0 !important; padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important; max-width: 100% !important; }
+}
+.ce-box {
+  width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--v3-border-strong);
+  border-radius: 22px; padding: 20px;
+  box-shadow: var(--v3-shadow-hover);
+  animation: uiPop .22s var(--ease);
+}
+.ce-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.ce-head h3 { font-size: 15px; font-weight: 900; color: var(--text); margin: 0; line-height: 1.4; }
+.ce-head h3 span { color: #ff6b7a; direction: ltr; unicode-bidi: isolate; }
+html[data-theme="light"] .ce-head h3 span { color: #dc2626; }
+.ce-field { margin-bottom: 12px; }
+.ce-field label { display: block; font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 5px; }
+.ce-field input {
+  width: 100%; padding: 11px 13px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--v3-input-bg);
+  color: var(--text); font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700;
+  outline: none;
+}
+.ce-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,180,216,0.14); }
+.ce-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ce-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 12px; }
+.ce-profit {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+  font-size: 13px; font-weight: 800;
+  background: var(--v3-success-soft); border: 1px solid rgba(6,214,160,0.32); color: var(--success);
+}
+.ce-profit.loss {
+  background: var(--v3-danger-soft); border-color: rgba(239,35,60,0.35); color: var(--danger);
+}
+.ce-profit b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.ce-actions { display: flex; gap: 8px; }
+.ce-actions .btn-primary { flex: 1; padding: 12px; font-size: 14.5px; }
+.ce-actions .btn-sm { padding: 12px 16px; }
 </style>
 </head>
 <body>
@@ -4086,7 +4158,7 @@ initFirebase(FB_CONFIG);
 
 // ⚠️ رقم إصدار التطبيق — لازم يتزوّد (آخر رقم) مع كل تعديل في الكود
 // عشان لما ينُشر على GitHub تعرف وقت الفتح إنه اتحدّث فعلاً
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 
 const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const MONTH_ICONS = ['❄️','💐','🌱','🌸','☀️','🌊','🌞','🌻','🍂','🎃','🍁','🎄'];
@@ -17797,9 +17869,9 @@ function qaFilter(val) {
   res.push({ kind: 'custom', name: raw });
   _qaResults = res;
   list.innerHTML = res.map((r, i) => {
-    if (r.kind === 'int') return `<div class="qa-item qa-int" data-i="${i}" onclick="qaPick(${i})"><span class="qa-nm">🏠 ${r.name}</span><span class="qa-pr">💰 ${fmtNum(r.price)} ج</span></div>`;
+    if (r.kind === 'int') return `<div class="qa-item qa-int" data-i="${i}" onclick="qaPick(${i})"><span class="qa-nm">🏠 ${r.name}</span><span class="qa-item-actions"><span class="qa-pr">💰 ${fmtNum(r.price)} ج</span><button type="button" class="qa-ext-btn" onclick="event.stopPropagation();qaOpenCustomExt(${i})">🔬 خارجي</button></span></div>`;
     if (r.kind === 'ext') return `<div class="qa-item qa-ext" data-i="${i}" onclick="qaPick(${i})"><span class="qa-nm">🔬 ${r.name}</span><span class="qa-pr">${r.lab} · تكلفة ${fmtNum(r.cost)} ج</span></div>`;
-    return `<div class="qa-item qa-custom" data-i="${i}" onclick="qaPick(${i})"><span class="qa-nm">➕ إضافة «${r.name.replace(/</g,'&lt;')}» يدوياً</span><span class="qa-pr"></span></div>`;
+    return `<div class="qa-item qa-custom" data-i="${i}" onclick="qaPick(${i})"><span class="qa-nm">➕ إضافة «${r.name.replace(/</g,'&lt;')}» يدوياً</span><span class="qa-item-actions"><button type="button" class="qa-ext-btn" onclick="event.stopPropagation();qaOpenCustomExt(${i})">🔬 خارجي</button></span></div>`;
   }).join('');
   list.classList.add('open');
 }
@@ -17814,6 +17886,133 @@ function qaPick(i) {
   if (inp) { inp.value = ''; }
   document.getElementById('qaList').classList.remove('open');
   _qaResults = [];
+}
+
+let _ceCtx = null;
+function qaEnsureCustomExtModal() {
+  let ov = document.getElementById('qaCustomExtOverlay');
+  if (ov) return ov;
+  ov = document.createElement('div');
+  ov.id = 'qaCustomExtOverlay';
+  ov.className = 'ce-overlay';
+  ov.innerHTML = `
+    <div class="ce-box" role="dialog" aria-modal="true" aria-label="إضافة تحليل خارجي">
+      <div class="ce-head">
+        <h3>🔬 إضافة <span id="ceTestName"></span> كخارجي</h3>
+        <button type="button" class="v4-help-close" onclick="qaCustomExtClose()" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="ce-field">
+        <label>🏥 اسم المعمل الخارجي</label>
+        <input type="text" id="ceLab" placeholder="اكتب اسم المعمل (مثلاً: المختبر / البرج)" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('ceCost')?.focus();}">
+      </div>
+      <div class="ce-chips" id="ceLabChips"></div>
+      <div class="ce-row2">
+        <div class="ce-field">
+          <label>💸 تكلفة الخارجي (ج)</label>
+          <input type="number" id="ceCost" inputmode="decimal" min="0" step="any" placeholder="0" oninput="qaCustomExtCalc()" onkeydown="if(event.key==='Enter'){event.preventDefault();qaCustomExtSubmit();}">
+        </div>
+        <div class="ce-field">
+          <label>💰 سعر المريض (ج)</label>
+          <input type="number" id="cePrice" inputmode="decimal" min="0" step="any" placeholder="0" oninput="qaCustomExtCalc()" onkeydown="if(event.key==='Enter'){event.preventDefault();qaCustomExtSubmit();}">
+        </div>
+      </div>
+      <div class="ce-profit" id="ceProfitBox"><span>صافي الربح</span><b id="ceProfitVal">0 ج</b></div>
+      <div class="ce-actions">
+        <button type="button" class="btn-primary btn-success" onclick="qaCustomExtSubmit()">✅ إضافة كخارجي</button>
+        <button type="button" class="btn-sm btn-outline" onclick="qaCustomExtClose()">إلغاء</button>
+      </div>
+    </div>
+  `;
+  ov.addEventListener('click', e => { if (e.target === ov) qaCustomExtClose(); });
+  document.body.appendChild(ov);
+  return ov;
+}
+function qaOpenCustomExt(i) {
+  const r = _qaResults[i];
+  if (!r) return;
+  _ceCtx = { testName: r.name, price: r.kind === 'int' ? (r.price || 0) : 0 };
+  const ov = qaEnsureCustomExtModal();
+  document.getElementById('ceTestName').textContent = r.name;
+  document.getElementById('cePrice').value = _ceCtx.price > 0 ? _ceCtx.price : '';
+  document.getElementById('ceCost').value = '';
+  const labInp = document.getElementById('ceLab');
+  // آخر معمل مخصص استخدمه المستخدم (إن وجد) لتسهيل الاختيار
+  let lastCustom = '';
+  try { lastCustom = localStorage.getItem('nakhba_lastCustomExtLab') || ''; } catch (e) {}
+  labInp.value = lastCustom || '';
+
+  // شرائح المعامل السابقة + المعامل المفعّلة للضغط السريع
+  const chipsEl = document.getElementById('ceLabChips');
+  const customs = (typeof getCustomLabs === 'function') ? getCustomLabs() : [];
+  const enabled = (typeof getEnabledLabDefs === 'function') ? getEnabledLabDefs().map(d => ({ name: d.lab, icon: d.icon, isCustom: false })) : [];
+  const allChips = [
+    ...customs.map(n => ({ name: n, icon: '🏥', isCustom: true })),
+    ...enabled.filter(e => !customs.includes(e.name))
+  ];
+  window._ceChipNames = allChips.map(c => c.name);
+  chipsEl.innerHTML = allChips.map((c, k) =>
+    `<button type="button" class="v4-chip ${c.isCustom ? 'exp' : 'pat'}" onclick="qaCustomExtPickLab(window._ceChipNames[${k}])">${c.icon} ${String(c.name).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button>`
+  ).join('');
+
+  qaCustomExtCalc();
+  document.getElementById('qaList')?.classList.remove('open');
+  ov.classList.add('open');
+  setTimeout(() => {
+    if (labInp.value.trim()) document.getElementById('ceCost')?.focus();
+    else labInp.focus();
+  }, 60);
+}
+function qaCustomExtPickLab(name) {
+  const labInp = document.getElementById('ceLab');
+  if (labInp) labInp.value = name || '';
+  // لو المعمل المختار من المعامل المسجلة، نحاول نجيب تكلفته تلقائياً
+  if (_ceCtx && typeof QA_LABS === 'function') {
+    const src = (typeof labListByName === 'function') ? labListByName(name) : null;
+    if (src && src.length && typeof bestMatchTest === 'function') {
+      const m = bestMatchTest(_ceCtx.testName, src);
+      if (m && m.price) {
+        const cEl = document.getElementById('ceCost');
+        if (cEl) cEl.value = m.price;
+      }
+    }
+  }
+  qaCustomExtCalc();
+  document.getElementById('ceCost')?.focus();
+}
+function qaCustomExtCalc() {
+  const price = parseFloat(document.getElementById('cePrice')?.value) || 0;
+  const cost = parseFloat(document.getElementById('ceCost')?.value) || 0;
+  const net = qaRound2(price - cost);
+  const box = document.getElementById('ceProfitBox');
+  const val = document.getElementById('ceProfitVal');
+  if (val) val.textContent = (typeof fmtNum === 'function' ? fmtNum(net) : net) + ' ج';
+  if (box) box.classList.toggle('loss', net < 0);
+}
+function qaCustomExtClose() {
+  document.getElementById('qaCustomExtOverlay')?.classList.remove('open');
+  _ceCtx = null;
+}
+function qaCustomExtSubmit() {
+  if (!_ceCtx) return;
+  const lab = (document.getElementById('ceLab')?.value || '').trim();
+  const costRaw = document.getElementById('ceCost')?.value;
+  const priceRaw = document.getElementById('cePrice')?.value;
+  if (!lab) { toast('اكتب اسم المعمل الخارجي', 'error'); document.getElementById('ceLab')?.focus(); return; }
+  if (costRaw === '' || isNaN(parseFloat(costRaw))) { toast('اكتب تكلفة الخارجي', 'error'); document.getElementById('ceCost')?.focus(); return; }
+  const cost = Math.max(0, parseFloat(costRaw) || 0);
+  const price = priceRaw === '' ? (_ceCtx.price || 0) : Math.max(0, parseFloat(priceRaw) || 0);
+  const testName = _ceCtx.testName;
+
+  if (typeof EXT_LAB_DEFS !== 'undefined' && !EXT_LAB_DEFS.some(d => d.lab === lab)) {
+    try { localStorage.setItem('nakhba_lastCustomExtLab', lab); } catch (e) {}
+  }
+  qaPushLine(qaMakeExternal(testName, testName, cost, lab, price));
+  const inp = document.getElementById('qaSearch');
+  if (inp) inp.value = '';
+  document.getElementById('qaList')?.classList.remove('open');
+  _qaResults = [];
+  qaCustomExtClose();
+  toast(`✅ تم إضافة «${testName}» خارجي (${lab})`, 'success');
 }
 
 function qaKey(e) {
@@ -18142,7 +18341,7 @@ function toggleLineType(i) {
     const list = document.getElementById('qaList');
     list.innerHTML = _qaResults.map((r, i) => {
       if (r.kind === 'ext') return `<div class="qa-item qa-ext" onclick="qaPick(${i})"><span class="qa-nm">🔬 ${r.name}${i===0?' ⚡':''}</span><span class="qa-pr">${r.lab} · تكلفة ${fmtNum(r.cost)} ج</span></div>`;
-      return `<div class="qa-item qa-custom" onclick="qaPick(${i})"><span class="qa-nm">➕ إضافة «${r.name.replace(/</g,'&lt;')}» يدوياً</span><span class="qa-pr"></span></div>`;
+      return `<div class="qa-item qa-custom" onclick="qaPick(${i})"><span class="qa-nm">➕ إضافة «${r.name.replace(/</g,'&lt;')}» يدوياً</span><span class="qa-item-actions"><button type="button" class="qa-ext-btn" onclick="event.stopPropagation();qaOpenCustomExt(${i})">🔬 خارجي</button></span></div>`;
     }).join('');
   };
 })();
@@ -19071,6 +19270,7 @@ function toggleLineType(i) {
 
     if (e.key === 'Escape') {
       document.getElementById('v4HelpOverlay')?.classList.remove('open');
+      if (typeof qaCustomExtClose === 'function') qaCustomExtClose();
       document.getElementById('v4FabWrap')?.classList.remove('open');
       document.getElementById('v4FabBackdrop')?.classList.remove('open');
     } else if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey) {
